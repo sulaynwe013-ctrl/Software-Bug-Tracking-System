@@ -3,6 +3,8 @@ package com.example.bug_tracking.repository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.example.bug_tracking.enums.BugStatus;
 import com.example.bug_tracking.models.Bug;
@@ -10,24 +12,32 @@ import java.util.Optional;
 
 public interface BugRepository extends JpaRepository<Bug, Long> {
 
-    List<Bug> findByProject_Id(Long projectId);
+        // Get all active bugs
+        List<Bug> findAllByActiveTrue();
 
-    List<Bug> findByAssignee_Id(Long userId);
+        // Get active bug by ID
+        Optional<Bug> findByIdAndActiveTrue(Long id);
 
-    List<Bug> findByReporter_Id(Long userId);
+        // Get active bugs by project ID
+        List<Bug> findAllByProjectIdAndActiveTrue(Long projectId);
 
-    List<Bug> findByProject_IdAndStatus(
-            Long projectId,
-            BugStatus status);
+        // Get active bugs by project ID and status
+        List<Bug> findAllByProjectIdAndStatusAndActiveTrue(
+                        Long projectId, BugStatus status);
 
-    Optional<Bug> findByProject_IdAndIssueNumber(
-            Long projectId,
-            Integer issueNumber);
+        // Get active bug by project ID and issue number
+        Optional<Bug> findByProjectIdAndIssueNumberAndActiveTrue(
+                        Long projectId, Integer issueNumber);
 
-    long countByProject_Id(Long projectId);
+        // Check duplicate issue number within a project
+        boolean existsByProjectIdAndIssueNumber(
+                        Long projectId, Integer issueNumber);
 
-    long countByProject_IdAndStatus(
-            Long projectId,
-            BugStatus status);
+        // Generate next issue number for a project
+        @Query("""
+                        SELECT COALESCE(MAX(b.issueNumber), 0) + 1
+                        FROM Bug b
+                        WHERE b.project.id = :projectId
+                        """)
+        Integer findNextIssueNumber(@Param("projectId") Long projectId);
 }
- 
