@@ -9,13 +9,14 @@ import com.example.bug_tracking.models.Labels;
 
 public interface LabelsRepository extends JpaRepository<Labels, Long> {
 
-    List<Labels> findByProject_Id(Long projectId);
+       
+    // Get all labels
+    List<Labels> findAllByOrderByIdAsc();
 
-    Optional<Labels> findByProject_IdAndName(
-            Long projectId,
-            String name); 
+    // Check duplicate label name
+    boolean existsByNameIgnoreCase(String name);
 
-    boolean existsByProject_IdAndName(
-            Long projectId,
-            String name);
+    // Check duplicate name excluding current label
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }
+
