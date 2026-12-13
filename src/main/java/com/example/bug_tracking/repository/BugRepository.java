@@ -40,4 +40,6 @@ public interface BugRepository extends JpaRepository<Bug, Long> {
                         WHERE b.project.id = :projectId
                         """)
         Integer findNextIssueNumber(@Param("projectId") Long projectId);
+
+        List<Bug> findAllByLabels_Id(Long labelId);
 }

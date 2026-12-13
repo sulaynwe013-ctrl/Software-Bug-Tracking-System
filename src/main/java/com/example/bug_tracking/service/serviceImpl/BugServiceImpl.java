@@ -1,7 +1,9 @@
 
 package com.example.bug_tracking.service.serviceImpl;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -11,17 +13,21 @@ import org.springframework.web.server.ResponseStatusException;
 import com.example.bug_tracking.dto.requestDto.BugRequestDto;
 import com.example.bug_tracking.dto.requestDto.BugStatusRequestDto;
 import com.example.bug_tracking.dto.responseDto.BugResponseDto;
+import com.example.bug_tracking.dto.responseDto.LabelDto;
 import com.example.bug_tracking.enums.BugPriority;
 import com.example.bug_tracking.enums.BugSeverity;
 import com.example.bug_tracking.enums.BugStatus;
 import com.example.bug_tracking.models.Bug;
+import com.example.bug_tracking.models.Labels;
 import com.example.bug_tracking.models.Project;
 import com.example.bug_tracking.models.User;
 import com.example.bug_tracking.repository.BugRepository;
+import com.example.bug_tracking.repository.LabelsRepository;
 import com.example.bug_tracking.repository.ProjectMemberRepository;
 import com.example.bug_tracking.repository.ProjectRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.service.BugService;
+
 
 import lombok.RequiredArgsConstructor;
 
@@ -34,6 +40,8 @@ public class BugServiceImpl implements BugService {
         private final ProjectRepository projectRepository;
         private final UserRepository userRepository;
         private final ProjectMemberRepository projectMemberRepository;
+        private final LabelsRepository labelRepository;
+       
 
         // CREATE BUG
         @Override
@@ -99,6 +107,22 @@ public class BugServiceImpl implements BugService {
                                         "Assignee");
 
                         bug.setAssignee(assignee);
+                }
+
+                // 8. Find and assign labels if provided
+                if (request.getLabelIds() != null && !request.getLabelIds().isEmpty()) {
+
+                        List<Labels> labels = labelRepository
+                                        .findAllByIdIn(request.getLabelIds());
+
+                        // Check whether all requested labels exist
+                        if (labels.size() != request.getLabelIds().size()) {
+                                throw new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "One or more labels not found");
+                        }
+
+                        bug.setLabels(new HashSet<>(labels));
                 }
 
                 bug.setActive(true);
@@ -318,6 +342,13 @@ public class BugServiceImpl implements BugService {
                         response.setAssigneeName(bug.getAssignee().getFullName());
                         response.setAssigneeUsername(bug.getAssignee().getUsername());
                 }
+
+                response.setLabels(
+                                bug.getLabels().stream()
+                                                .map(label -> new LabelDto(
+                                                                label.getId(),
+                                                                label.getName()))
+                                                .collect(Collectors.toList()));
 
                 response.setActive(bug.isActive());
                 response.setCreatedAt(bug.getCreatedAt());

@@ -1,5 +1,7 @@
 package com.example.bug_tracking.dto.requestDto;
 
+import java.util.Set;
+
 import com.example.bug_tracking.enums.BugPriority;
 import com.example.bug_tracking.enums.BugSeverity;
 import com.example.bug_tracking.enums.BugStatus;
@@ -43,4 +45,7 @@ public class BugRequestDto {
     private Long reporterId;
 
     private Long assigneeId;
+
+    //To set many labels
+    private Set<Long> labelIds;
 }

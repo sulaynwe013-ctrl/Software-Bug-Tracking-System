@@ -18,6 +18,4 @@ public class LabelRequestDto {
     @Size(max = 50, message = "Label name must not exceed 50 characters")
     private String name;
 
-    @NotNull(message = "Bug ID is required")
-    private Long bugId;
 }
