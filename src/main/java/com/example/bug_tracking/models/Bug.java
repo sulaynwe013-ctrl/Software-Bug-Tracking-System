@@ -92,6 +92,7 @@ public class Bug extends BaseEntity {
         @Column(name = "active", nullable = false)
         private boolean active = true;
 
+        // To create join table with Labels Entity
         @ManyToMany(fetch = FetchType.LAZY)
         @JoinTable(name = "bug_labels", joinColumns = @JoinColumn(name = "bug_id"), inverseJoinColumns = @JoinColumn(name = "label_id"))
         private Set<Labels> labels = new HashSet<>();

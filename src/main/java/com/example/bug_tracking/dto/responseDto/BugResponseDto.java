@@ -1,6 +1,7 @@
 package com.example.bug_tracking.dto.responseDto;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.example.bug_tracking.enums.BugPriority;
 import com.example.bug_tracking.enums.BugSeverity;
@@ -61,4 +62,6 @@ public class BugResponseDto {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+    private List<LabelDto> labels;
 }

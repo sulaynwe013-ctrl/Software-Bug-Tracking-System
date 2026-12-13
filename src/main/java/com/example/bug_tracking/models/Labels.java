@@ -34,6 +34,8 @@ public class Labels extends BaseEntity {
     @Column(name = "name", nullable = false, length = 50, unique = true)
     private String name;
 
+    // to create join table with Label entity
     @ManyToMany(mappedBy = "labels", fetch = FetchType.LAZY)
     private Set<Bug> bugs = new HashSet<>();
+
 }

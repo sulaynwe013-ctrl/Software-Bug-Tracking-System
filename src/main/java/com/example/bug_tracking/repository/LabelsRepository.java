@@ -1,15 +1,15 @@
 package com.example.bug_tracking.repository;
 
+import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.example.bug_tracking.models.Labels;
 
 public interface LabelsRepository extends JpaRepository<Labels, Long> {
+    List<Labels> findAllByIdIn(Collection<Long> ids);
 
-       
     // Get all labels
     List<Labels> findAllByOrderByIdAsc();
 
@@ -19,4 +19,3 @@ public interface LabelsRepository extends JpaRepository<Labels, Long> {
     // Check duplicate name excluding current label
     boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }
-
