@@ -17,7 +17,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "roles", uniqueConstraints = {
-        @UniqueConstraint(name = "uk-roles_name", columnNames = "name")
+        @UniqueConstraint(name = "uk_roles_role_name", columnNames = "role_name")
 })
 
 @Getter
