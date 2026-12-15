@@ -1,3 +1,4 @@
+
 package com.example.bug_tracking.models;
 
 import com.example.bug_tracking.common.BaseEntity;
@@ -19,16 +20,13 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "users", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_users_username", columnNames = "username"
-
-        ),
-        @UniqueConstraint(name = "uk-user_email", columnNames = "email")
+        @UniqueConstraint(name = "uk_users_username", columnNames = "username"),
+        @UniqueConstraint(name = "uk_users_email", columnNames = "email")
 })
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
 public class User extends BaseEntity {
 
     @NotBlank
@@ -50,8 +48,13 @@ public class User extends BaseEntity {
     @Column(nullable = false, length = 100)
     private String fullName;
 
+    // Account activation status
     @Column(nullable = false)
-    private boolean enabled = true;
+    private boolean enabled = false;
+
+    // Email verification status
+    @Column(nullable = false)
+    private boolean emailVerified = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "role_id", nullable = false)

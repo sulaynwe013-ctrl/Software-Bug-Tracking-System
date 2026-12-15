@@ -1,8 +1,11 @@
+
 package com.example.bug_tracking.service.serviceImpl;
 
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -14,6 +17,9 @@ import com.example.bug_tracking.models.User;
 import com.example.bug_tracking.repository.ProjectRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.service.ProjectService;
+import com.example.bug_tracking.enums.ProjectRole;
+import com.example.bug_tracking.models.ProjectMember;
+import com.example.bug_tracking.repository.ProjectMemberRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,6 +30,29 @@ public class ProjectServiceImpl implements ProjectService {
 
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
+    private final ProjectMemberRepository projectMemberRepository;
+
+    // Get currently authenticated user
+    private User getAuthenticatedUser() {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getPrincipal())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "User is not authenticated");
+        }
+
+        String username = authentication.getName();
+
+        return userRepository.findByUsernameAndEnabledTrue(username)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Authenticated user not found"));
+    }
 
     // Create Project
     @Override
@@ -33,14 +62,14 @@ public class ProjectServiceImpl implements ProjectService {
         // Check duplicate project key
         if (projectRepository.existsByProjectKey(request.getProjectKey())) {
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Project key already exists");
+                    HttpStatus.CONFLICT,
+                    "Project key already exists");
         }
 
-        // Find project creator
-        User creator = userRepository.findByIdAndEnabledTrue(request.getUserId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Active user not found"));
+        // Get authenticated user from JWT
+        User creator = getAuthenticatedUser();
 
+        // Create Project
         Project project = new Project();
 
         project.setProjectName(request.getProjectName());
@@ -50,10 +79,20 @@ public class ProjectServiceImpl implements ProjectService {
 
         Project savedProject = projectRepository.save(project);
 
+        // Automatically assign creator as Project Manager
+        ProjectMember projectMember = new ProjectMember();
+
+        projectMember.setProject(savedProject);
+        projectMember.setUser(creator);
+        projectMember.setProjectRole(ProjectRole.PROJECT_MANAGER);
+        projectMember.setActive(true);
+
+        projectMemberRepository.save(projectMember);
+
         return mapToResponse(savedProject);
     }
 
-    // Get All Active Projects
+    // Get ALl Projects
     @Override
     public List<ProjectResponseDto> getAllProjects() {
 
@@ -102,18 +141,15 @@ public class ProjectServiceImpl implements ProjectService {
                 request.getProjectKey(), id)) {
 
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Project key already exists");
+                    HttpStatus.CONFLICT,
+                    "Project key already exists");
         }
-
-        // Check new creator user
-        User creator = userRepository.findByIdAndEnabledTrue(request.getUserId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Active user not found"));
 
         existingProject.setProjectName(request.getProjectName());
         existingProject.setProjectKey(request.getProjectKey());
         existingProject.setDescription(request.getDescription());
-        existingProject.setCreatedBy(creator);
+
+        // Do not change the original project creator during update
 
         Project updatedProject = projectRepository.save(existingProject);
 
