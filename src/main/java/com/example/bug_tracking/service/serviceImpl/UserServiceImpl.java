@@ -10,8 +10,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.bug_tracking.models.Profile;
 import com.example.bug_tracking.models.Role;
 import com.example.bug_tracking.models.User;
+import com.example.bug_tracking.repository.ProfileRepository;
 import com.example.bug_tracking.repository.RoleRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.service.UserService;
@@ -26,8 +28,9 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ProfileRepository profileRepository;
 
-    // Create User
+    // Create User with Default Profile
     @Override
     @Transactional
     public User createUser(User user) {
@@ -58,7 +61,20 @@ public class UserServiceImpl implements UserService {
         // Encode password
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        return userRepository.save(user);
+        // 1. Save User
+        User savedUser = userRepository.save(user);
+
+        // 2. Automatically Create Profile
+        Profile profile = new Profile();
+
+        profile.setUser(savedUser);
+        profile.setBio(null);
+        profile.setProfileImage(null);
+
+        profileRepository.save(profile);
+
+        // 3. Return saved User
+        return savedUser;
     }
 
     // Get All Users

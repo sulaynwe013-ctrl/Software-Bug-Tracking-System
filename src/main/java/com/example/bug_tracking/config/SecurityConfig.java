@@ -69,6 +69,11 @@ public class SecurityConfig {
                                                                 "/api/auth/login")
                                                 .permitAll()
 
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/uploads/profiles/**")
+                                                .permitAll()
+
                                                 // All other APIs require JWT
                                                 .anyRequest().authenticated())
 

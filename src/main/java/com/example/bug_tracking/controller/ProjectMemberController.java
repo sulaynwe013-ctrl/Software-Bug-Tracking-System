@@ -50,7 +50,7 @@ public class ProjectMemberController {
                 projectMemberService.getMembersByProjectId(projectId));
     }
 
-    // Get member by ID 
+    // Get member by ID
     @GetMapping("/{id}")
     public ResponseEntity<ProjectMemberResponseDto> getMemberById(
             @PathVariable Long id) {
@@ -76,5 +76,13 @@ public class ProjectMemberController {
         projectMemberService.removeMember(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    // get current user's collaborated projects
+    @GetMapping("/my-projects")
+    public ResponseEntity<List<ProjectMemberResponseDto>> getProjectsByUser() {
+
+        return ResponseEntity.ok(
+                projectMemberService.getProjectsByUser());
     }
 }

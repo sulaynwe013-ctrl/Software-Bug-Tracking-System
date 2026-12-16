@@ -28,14 +28,15 @@ import com.example.bug_tracking.dto.requestDto.ResendOtpRequestDto;
 import com.example.bug_tracking.dto.requestDto.VerifyOtpRequestDto;
 import com.example.bug_tracking.dto.responseDto.AuthResponseDto;
 import com.example.bug_tracking.models.EmailVerification;
+import com.example.bug_tracking.models.Profile;
 import com.example.bug_tracking.models.Role;
 import com.example.bug_tracking.models.User;
 import com.example.bug_tracking.repository.EmailVerificationRepository;
+import com.example.bug_tracking.repository.ProfileRepository;
 import com.example.bug_tracking.repository.RoleRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.security.JwtService;
 import com.example.bug_tracking.service.AuthService;
-
 
 import lombok.RequiredArgsConstructor;
 
@@ -50,7 +51,8 @@ public class AuthServiceImpl implements AuthService {
     private final JavaMailSender mailSender;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
-
+    private final ProfileRepository profileRepository;
+    
     @Value("${otp.pepper}")
     private String otpPepper;
 
@@ -163,6 +165,18 @@ public class AuthServiceImpl implements AuthService {
         user.setEmailVerified(true);
         user.setEnabled(true);
         userRepository.save(user);
+
+        // Automatically Create Profile if not exists
+        if (!profileRepository.existsByUserId(user.getId())) {
+
+            Profile profile = new Profile();
+
+            profile.setUser(user);
+            profile.setBio(null);
+            profile.setProfileImage(null);
+
+            profileRepository.save(profile);
+        }
 
         emailVerificationRepository.delete(verification);
 
