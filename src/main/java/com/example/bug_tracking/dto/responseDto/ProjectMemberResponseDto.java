@@ -26,6 +26,8 @@ public class ProjectMemberResponseDto {
 
     private ProjectRole projectRole;
 
+    private String projectDescription;
+
     private boolean active;
     private LocalDateTime removedAt;
 

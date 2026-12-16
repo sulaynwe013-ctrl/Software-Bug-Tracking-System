@@ -262,6 +262,21 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
                 projectMemberRepository.save(member);
         }
 
+        // Get projects collaborated by current user
+        @Override
+        @Transactional(readOnly = true)
+        public List<ProjectMemberResponseDto> getProjectsByUser() {
+
+                User currentUser = getAuthenticatedUser();
+
+                return projectMemberRepository
+                                .findAllByUserIdAndActiveTrueAndProject_ActiveTrueOrderByCreatedAtDesc(
+                                                currentUser.getId())
+                                .stream()
+                                .map(this::mapToResponse)
+                                .toList();
+        }
+
         // Convert Entity to Response DTO
         private ProjectMemberResponseDto mapToResponse(ProjectMember member) {
 
@@ -284,6 +299,8 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
 
                 response.setCreatedAt(member.getCreatedAt());
                 response.setUpdatedAt(member.getUpdatedAt());
+                response.setProjectDescription(
+                                member.getProject().getDescription());
 
                 return response;
         }

@@ -42,4 +42,14 @@ public interface BugRepository extends JpaRepository<Bug, Long> {
         Integer findNextIssueNumber(@Param("projectId") Long projectId);
 
         List<Bug> findAllByLabels_Id(Long labelId);
+
+        long countByAssignee_IdAndActiveTrue(Long assigneeId);
+
+        long countByAssignee_IdAndStatusAndActiveTrue(
+                        Long assigneeId,
+                        BugStatus status);
+
+        // To get recent 5 bugs for a user
+        List<Bug> findTop5ByAssignee_IdAndActiveTrueOrderByCreatedAtDesc(
+                        Long assigneeId);
 }

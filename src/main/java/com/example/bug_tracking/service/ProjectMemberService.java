@@ -18,4 +18,6 @@ public interface ProjectMemberService {
             Long id, ProjectMemberRoleRequestDto request);
 
     void removeMember(Long id);
+
+    List<ProjectMemberResponseDto> getProjectsByUser();
 }
