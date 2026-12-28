@@ -3,7 +3,7 @@ package com.example.bug_tracking.service;
 
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.bug_tracking.dto.requestDto.ProfileRequestDto;
+
 import com.example.bug_tracking.dto.requestDto.BioRequestDto;
 import com.example.bug_tracking.dto.responseDto.ProfileResponseDto;
 
