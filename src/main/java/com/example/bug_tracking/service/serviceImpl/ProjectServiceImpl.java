@@ -18,6 +18,7 @@ import com.example.bug_tracking.repository.ProjectRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.service.ProjectService;
 import com.example.bug_tracking.enums.ProjectRole;
+import com.example.bug_tracking.enums.ProjectStatus;
 import com.example.bug_tracking.models.ProjectMember;
 import com.example.bug_tracking.repository.ProjectMemberRepository;
 
@@ -59,13 +60,6 @@ public class ProjectServiceImpl implements ProjectService {
     @Transactional
     public ProjectResponseDto createProject(ProjectRequestDto request) {
 
-        // Check duplicate project key
-        if (projectRepository.existsByProjectKey(request.getProjectKey())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Project key already exists");
-        }
-
         // Get authenticated user from JWT
         User creator = getAuthenticatedUser();
 
@@ -92,11 +86,11 @@ public class ProjectServiceImpl implements ProjectService {
         return mapToResponse(savedProject);
     }
 
-    // Get ALl Projects
+    // Get All Active Projects
     @Override
     public List<ProjectResponseDto> getAllProjects() {
 
-        return projectRepository.findByActiveTrue()
+        return projectRepository.findAllByStatus(ProjectStatus.ACTIVE)
                 .stream()
                 .map(this::mapToResponse)
                 .toList();
@@ -106,7 +100,8 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public ProjectResponseDto getProjectById(Long id) {
 
-        Project project = projectRepository.findByIdAndActiveTrue(id)
+        Project project = projectRepository
+                .findByIdAndStatus(id, ProjectStatus.ACTIVE)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Active project not found with ID: " + id));
@@ -118,7 +113,8 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public ProjectResponseDto getProjectByKey(String projectKey) {
 
-        Project project = projectRepository.findByProjectKeyAndActiveTrue(projectKey)
+        Project project = projectRepository
+                .findByProjectKeyAndStatus(projectKey, ProjectStatus.ACTIVE)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Active project not found with key: " + projectKey));
@@ -131,19 +127,11 @@ public class ProjectServiceImpl implements ProjectService {
     @Transactional
     public ProjectResponseDto updateProject(Long id, ProjectRequestDto request) {
 
-        Project existingProject = projectRepository.findByIdAndActiveTrue(id)
+        Project existingProject = projectRepository
+                .findByIdAndStatus(id, ProjectStatus.ACTIVE)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Active project not found with ID: " + id));
-
-        // Check duplicate project key
-        if (projectRepository.existsByProjectKeyAndIdNot(
-                request.getProjectKey(), id)) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Project key already exists");
-        }
 
         existingProject.setProjectName(request.getProjectName());
         existingProject.setProjectKey(request.getProjectKey());
@@ -156,17 +144,18 @@ public class ProjectServiceImpl implements ProjectService {
         return mapToResponse(updatedProject);
     }
 
-    // Deactivate Project
+    // Complete Project
     @Override
     @Transactional
-    public void deactivateProject(Long id) {
+    public void completeProject(Long id) {
 
-        Project existingProject = projectRepository.findByIdAndActiveTrue(id)
+        Project existingProject = projectRepository
+                .findByIdAndStatus(id, ProjectStatus.ACTIVE)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Active project not found with ID: " + id));
 
-        existingProject.setActive(false);
+        existingProject.setStatus(ProjectStatus.COMPLETED);
 
         projectRepository.save(existingProject);
     }
@@ -180,7 +169,7 @@ public class ProjectServiceImpl implements ProjectService {
         response.setProjectName(project.getProjectName());
         response.setProjectKey(project.getProjectKey());
         response.setDescription(project.getDescription());
-        response.setActive(project.isActive());
+        response.setStatus(project.getStatus());
 
         response.setCreatedById(project.getCreatedBy().getId());
         response.setCreatedByName(project.getCreatedBy().getFullName());

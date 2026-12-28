@@ -17,5 +17,6 @@ public interface ProjectService {
 
     ProjectResponseDto updateProject(Long id, ProjectRequestDto request);
 
-    void deactivateProject(Long id);
+    void completeProject(Long id);
+
 }

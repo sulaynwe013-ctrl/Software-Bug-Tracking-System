@@ -27,12 +27,6 @@ public class BugResponseDto {
 
     private String description;
 
-    private String stepsToReproduce;
-
-    private String expectedResult;
-
-    private String actualResult;
-
     private BugStatus status;
 
     private BugPriority priority;
@@ -51,11 +45,15 @@ public class BugResponseDto {
 
     private String reporterUsername;
 
+    private String reporterProfileImage;
+
     private Long assigneeId;
 
     private String assigneeName;
 
     private String assigneeUsername;
+
+    private String assigneeProfileImage;
 
     private boolean active;
 

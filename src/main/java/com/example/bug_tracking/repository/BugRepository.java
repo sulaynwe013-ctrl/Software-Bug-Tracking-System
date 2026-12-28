@@ -52,4 +52,11 @@ public interface BugRepository extends JpaRepository<Bug, Long> {
         // To get recent 5 bugs for a user
         List<Bug> findTop5ByAssignee_IdAndActiveTrueOrderByCreatedAtDesc(
                         Long assigneeId);
+
+        // Count active bugs by project ID and status
+        long countByProject_IdAndStatusAndActiveTrue(
+                        Long projectId,
+                        BugStatus status);
+
+                        
 }

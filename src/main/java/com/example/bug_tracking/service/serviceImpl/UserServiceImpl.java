@@ -144,4 +144,16 @@ public class UserServiceImpl implements UserService {
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }
+
+    // Search Users by Username or Email
+    @Override
+    public List<User> searchEnabledUsers(String keyword) {
+
+        if (keyword == null || keyword.isBlank()) {
+            return List.of();
+        }
+
+        return userRepository.searchEnabledUsers(keyword.trim());
+    }
+
 }

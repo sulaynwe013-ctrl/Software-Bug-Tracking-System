@@ -13,4 +13,7 @@ public interface SkillService {
     List<SkillResponseDto> getMySkills();
 
     void deleteSkill(Long skillId);
+
+    // Get skills by user ID (read-only)
+    List<SkillResponseDto> getSkillsByUserId(Long userId);
 }

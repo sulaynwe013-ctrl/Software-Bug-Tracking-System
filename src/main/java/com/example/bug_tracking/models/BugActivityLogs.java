@@ -23,10 +23,10 @@ import lombok.Setter;
 public class BugActivityLogs extends BaseEntity {
 
     @Column(name = "activity_type", nullable = false, length = 100)
-    private String activity_type;
+    private String activityType;
 
     @Column(name = "activity_description", nullable = false, columnDefinition = "TEXT")
-    private String activity_description;
+    private String activityDescription;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "bug_id", nullable = false)

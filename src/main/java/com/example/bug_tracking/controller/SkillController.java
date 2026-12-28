@@ -1,4 +1,3 @@
-
 package com.example.bug_tracking.controller;
 
 import java.util.List;
@@ -26,8 +25,7 @@ public class SkillController {
     public ResponseEntity<SkillResponseDto> createSkill(
             @Valid @RequestBody SkillRequestDto requestDto) {
 
-        SkillResponseDto response =
-                skillService.createSkill(requestDto);
+        SkillResponseDto response = skillService.createSkill(requestDto);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -36,8 +34,17 @@ public class SkillController {
     @GetMapping("/me")
     public ResponseEntity<List<SkillResponseDto>> getMySkills() {
 
-        List<SkillResponseDto> skills =
-                skillService.getMySkills();
+        List<SkillResponseDto> skills = skillService.getMySkills();
+
+        return ResponseEntity.ok(skills);
+    }
+
+    // Get another user's skills (Read-only)
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<SkillResponseDto>> getSkillsByUserId(
+            @PathVariable Long userId) {
+
+        List<SkillResponseDto> skills = skillService.getSkillsByUserId(userId);
 
         return ResponseEntity.ok(skills);
     }
@@ -52,4 +59,3 @@ public class SkillController {
         return ResponseEntity.noContent().build();
     }
 }
- 
