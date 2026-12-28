@@ -1,9 +1,12 @@
 package com.example.bug_tracking.models;
 
 import com.example.bug_tracking.common.BaseEntity;
+import com.example.bug_tracking.enums.ProjectStatus;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -17,9 +20,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "projects", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_projects_key", columnNames = "project_key")
-})
+@Table(name = "projects")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -41,8 +42,9 @@ public class Project extends BaseEntity {
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "active", nullable = false)
-    private boolean active = true;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private ProjectStatus status = ProjectStatus.ACTIVE;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by", nullable = false)

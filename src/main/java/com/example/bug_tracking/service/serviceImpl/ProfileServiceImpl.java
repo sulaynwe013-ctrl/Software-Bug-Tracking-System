@@ -1,4 +1,3 @@
-
 package com.example.bug_tracking.service.serviceImpl;
 
 import java.io.IOException;
@@ -21,7 +20,6 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.example.bug_tracking.dto.requestDto.BioRequestDto;
-import com.example.bug_tracking.dto.requestDto.ProfileRequestDto;
 import com.example.bug_tracking.dto.responseDto.ProfileResponseDto;
 import com.example.bug_tracking.models.Profile;
 import com.example.bug_tracking.models.User;
@@ -101,7 +99,30 @@ public class ProfileServiceImpl implements ProfileService {
         return mapToResponse(getCurrentProfile());
     }
 
-    // Update My Profile
+    // Get another user's profile (Read-only)
+    @Override
+    @Transactional(readOnly = true)
+    public ProfileResponseDto getUserProfile(Long userId) {
+
+        // Find enabled user
+        User user = userRepository.findByIdAndEnabledTrue(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
+
+        // Get profile if it exists
+        return profileRepository.findByUserId(userId)
+                .map(this::mapToResponse)
+                .orElseGet(() -> ProfileResponseDto.builder()
+                        .userId(user.getId())
+                        .username(user.getUsername())
+                        .fullName(user.getFullName())
+                        .email(user.getEmail())
+                        .profileImage(null)
+                        .bio(null)
+                        .build());
+    }
+
     // Update My Bio
     @Override
     public ProfileResponseDto updateMyBio(BioRequestDto requestDto) {
@@ -263,7 +284,6 @@ public class ProfileServiceImpl implements ProfileService {
 
         } catch (IOException e) {
             // Keep the database operation successful.
-            // The old file can be cleaned up manually if necessary.
         }
     }
 

@@ -20,6 +20,9 @@ public interface UserService {
 
     Optional<User> getUserByEmail(String email);
 
+    // Search
+    List<User> searchEnabledUsers(String keyword);
+
     // Update
     User updateUser(Long id, User user);
 

@@ -1,4 +1,3 @@
-
 package com.example.bug_tracking.service.serviceImpl;
 
 import java.util.List;
@@ -86,6 +85,23 @@ public class SkillServiceImpl implements SkillService {
 
         return skillRepository
                 .findAllByUserIdOrderByCreatedAtDesc(currentUser.getId())
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    // Get another user's skills (Read-only)
+    @Override
+    @Transactional(readOnly = true)
+    public List<SkillResponseDto> getSkillsByUserId(Long userId) {
+
+        // Check whether the requested user exists and is enabled
+        userRepository.findByIdAndEnabledTrue(userId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "User not found."));
+
+        return skillRepository
+                .findAllByUserIdOrderByCreatedAtDesc(userId)
                 .stream()
                 .map(this::mapToResponse)
                 .toList();

@@ -1,0 +1,45 @@
+World Wide Myanmar Internship
+15th of October-  compan၏ အလုပ်အလုပ်ပုံနှင့် အဓိကဝန်ဆောင်မှုများအကြောင်းလေ့လာခဲ့ရပါသည်။
+Web Hosting ၏လုပ်ဆောင်ပုံနှင့် Shared Hosting, Window Hosting , Cloud Hosting တို့၏ကွာခြားချက်နှင့် လုပ်ဆောင်ပုံများကို သိရှိနားလည်ခဲ့ပါသည်။
+
+-Cpanel ဆိုတာ website တစ်ခုကို hosting Server ပေါ်မှာ manage လုပ်ဖို့သုံးပါတယ်/
+Website တစ်ခုကိုတည်ဆောက်ပြီး တခြားသူတွေပါကြည့်ရှု/ အသုံးပြုလို့ရအောင် hosting Server ပေါ်တင်ပေးဖို့လိုတယ်/
+အဲ့လို server ပေါ်တင်ဖို့ Cpanel ကိုသုံးတယ်
+
+-Shared Hosting ဆိုတာ Server တစ်လုံးတည်းကိုwebsite‌ တွေအများကြီးကမျှဝေသုံးစွဲကြတယ်
+-Website တစ်ခုစီအတွက်သီးခြားfilesနဲ့ databases တွေရှိတယ်
+-Website အားလုံးက Serverရဲ့ CPU, RAM နဲ့ Storage အရင်းအမြစ်တွေကို မျှဝေသုံးစွဲတယ်
+
+-------------------------------------------------------------------
+
+October 16th
+-Cpanelမှတဆင့် Website တစ်ခုကိုအဆင့်ဆင့် hosting လုပ်ခြင်း/ hosting လုပ်ထားတဲ့ Website ကို manage လုပ်ခြင်း
+ကိုယ်ရေးထားတဲ့ Website တစ်ခုကိုCpanelနဲ့ host လုပ်မယ်ဆိုရင် အရင်ဆုံး
+_File Manager ထဲက public_html ဆိုတဲ့ flolder ထဲမှာFolderအရင်ဆောက်(websiteနှင့်သက်ဆိုင်သောname ပေးရမည်)website files များကိုသိမ်းဆည်းရမည်။
+_Website Database ကိုManage My Database ထဲမှာသိမ်းဆည်းရမည်
+
+*Database ပါတဲ့ website တစ်ခုကို Cpanel မှာ hosting လုပ်ရန်
+*Cpanel ထဲက WordPress ကိုသုံးကြည့်ရန်
+
+
+Database name or something..
+
+7RC(Z5sU%i_@RZ{&
+
+
+-------------------------------------------------------------------
+If we want to run our developed website (html,css, php), we use xampp Server to run it in local.Because we need server to run a website. If we want to host it(not local) to let other people see it, we use Cpanel which is WHS(Web Hosting Management).Developers use Cpanel to mangae hosting Webistes.
+Cpanel gives Web Services.
+
+We need a domain to use Cpanel so we buy from domain providers, from companies that sell domains.
+---------------------------------------------------------------------------
+
+October 19th
+
+Cpanel ကိုdeveloper များအနေနဲ့ ဘာကြောင့်အသုံးပြုလဲသင်ယူခဲ့ရပါသည်။
+Web Hosting Management Tool တစ်ခုဖြစ်ပြီး websites များကိုinternetပေါ်တွင်hostလုပ်ခြင်းနှင့် host လုပ်ထားသော websites များကို management လုပ်နိုင်သော developers များအသုံးများသော tool ဖြစ်ကြောင်းလေ့လာခဲ့ရပါသည်
+
+WordPress ကိုအသုံးပြုပြီး website တစ်ခုတည်ဆောက်ပုံကို လေ့လာခဲ့ရပါသည်။
+
+
+

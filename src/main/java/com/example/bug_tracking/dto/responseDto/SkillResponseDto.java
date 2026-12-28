@@ -16,7 +16,7 @@ public class SkillResponseDto {
 
     private Long id;
 
-    private String skillName;
+    private String skillName; 
 
     private LocalDateTime createdAt;
 

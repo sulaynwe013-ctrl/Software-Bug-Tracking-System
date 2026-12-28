@@ -53,15 +53,6 @@ public class Bug extends BaseEntity {
         @Column(name = "description", columnDefinition = "TEXT")
         private String description;
 
-        @Column(name = "steps_to_reproduce", columnDefinition = "TEXT")
-        private String stepsToReproduce;
-
-        @Column(name = "expected_result", columnDefinition = "TEXT")
-        private String expectedResult;
-
-        @Column(name = "actual_result", columnDefinition = "TEXT")
-        private String actualResult;
-
         @NotNull
         @Enumerated(EnumType.STRING)
         @Column(name = "status", nullable = false, length = 30)

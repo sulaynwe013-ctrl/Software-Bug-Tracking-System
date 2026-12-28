@@ -81,7 +81,7 @@ public class ProjectController {
     public ResponseEntity<Void> deactivateProject(
             @PathVariable Long id) {
 
-        projectService.deactivateProject(id);
+        projectService.completeProject(id);
 
         return ResponseEntity.noContent().build();
     }

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.bug_tracking.dto.requestDto.ProjectMemberRequestDto;
 import com.example.bug_tracking.dto.requestDto.ProjectMemberRoleRequestDto;
+import com.example.bug_tracking.dto.responseDto.ProfileResponseDto;
 import com.example.bug_tracking.dto.responseDto.ProjectMemberResponseDto;
 import com.example.bug_tracking.service.ProjectMemberService;
 
@@ -50,6 +51,22 @@ public class ProjectMemberController {
                 projectMemberService.getMembersByProjectId(projectId));
     }
 
+    // Get current user's collaborated projects
+    @GetMapping("/my-projects")
+    public ResponseEntity<List<ProjectMemberResponseDto>> getProjectsByUser() {
+
+        return ResponseEntity.ok(
+                projectMemberService.getProjectsByUser());
+    }
+
+    // Get all users who have collaborated with current user
+    @GetMapping("/collaborators")
+    public ResponseEntity<List<ProfileResponseDto>> getCollaborators() {
+
+        return ResponseEntity.ok(
+                projectMemberService.getCollaborators());
+    }
+
     // Get member by ID
     @GetMapping("/{id}")
     public ResponseEntity<ProjectMemberResponseDto> getMemberById(
@@ -76,13 +93,15 @@ public class ProjectMemberController {
         projectMemberService.removeMember(id);
 
         return ResponseEntity.noContent().build();
+
     }
 
-    // get current user's collaborated projects
-    @GetMapping("/my-projects")
-    public ResponseEntity<List<ProjectMemberResponseDto>> getProjectsByUser() {
+    // Get another user's project contributions
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<ProjectMemberResponseDto>> getProjectsByUserId(
+            @PathVariable Long userId) {
 
         return ResponseEntity.ok(
-                projectMemberService.getProjectsByUser());
+                projectMemberService.getProjectsByUserId(userId));
     }
 }

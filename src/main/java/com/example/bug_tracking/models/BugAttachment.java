@@ -33,6 +33,9 @@ public class BugAttachment extends BaseEntity {
     @Column(name = "file_size_bytes")
     private Long fileSizeBytes;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "bug_id", nullable = false)
     private Bug bug;

@@ -10,6 +10,8 @@ public interface BugAttachmentRepository extends JpaRepository<BugAttachment, Lo
 
     List<BugAttachment> findByBug_Id(Long bugId);
 
+    List<BugAttachment> findByBug_IdAndActiveTrue(Long bugId);
+
     List<BugAttachment> findByUploadedBy_Id(Long userId);
 
 }

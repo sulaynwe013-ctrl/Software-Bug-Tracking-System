@@ -13,11 +13,15 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.example.bug_tracking.dto.requestDto.ProjectMemberRequestDto;
 import com.example.bug_tracking.dto.requestDto.ProjectMemberRoleRequestDto;
+import com.example.bug_tracking.dto.responseDto.ProfileResponseDto;
 import com.example.bug_tracking.dto.responseDto.ProjectMemberResponseDto;
 import com.example.bug_tracking.enums.ProjectRole;
+import com.example.bug_tracking.enums.ProjectStatus;
 import com.example.bug_tracking.models.Project;
 import com.example.bug_tracking.models.ProjectMember;
 import com.example.bug_tracking.models.User;
+import com.example.bug_tracking.repository.BugRepository;
+import com.example.bug_tracking.repository.ProfileRepository;
 import com.example.bug_tracking.repository.ProjectMemberRepository;
 import com.example.bug_tracking.repository.ProjectRepository;
 import com.example.bug_tracking.repository.UserRepository;
@@ -33,6 +37,8 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
         private final ProjectMemberRepository projectMemberRepository;
         private final ProjectRepository projectRepository;
         private final UserRepository userRepository;
+        private final ProfileRepository profileRepository;
+        private final BugRepository bugRepository;
 
         // Get currently authenticated user from JWT
         private User getAuthenticatedUser() {
@@ -108,7 +114,7 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
 
                 // Find active project
                 Project project = projectRepository
-                                .findByIdAndActiveTrue(request.getProjectId())
+                                .findByIdAndStatus(request.getProjectId(), ProjectStatus.ACTIVE)
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND,
                                                 "Active project not found"));
@@ -168,18 +174,18 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
 
         // Get all active members of a project
         @Override
-        public List<ProjectMemberResponseDto> getMembersByProjectId(
-                        Long projectId) {
+        public List<ProjectMemberResponseDto> getMembersByProjectId(Long projectId) {
 
-                // Check active project
-                projectRepository.findByIdAndActiveTrue(projectId)
+                // 1. Check whether the project exists and is ACTIVE
+                projectRepository.findByIdAndStatus(projectId, ProjectStatus.ACTIVE)
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND,
                                                 "Active project not found"));
 
-                // Only active project members can view members
+                // 2. Check whether the current user is an active project member
                 getCurrentProjectMembership(projectId);
 
+                // 3. Get all active members of the project
                 return projectMemberRepository
                                 .findAllByProjectIdAndActiveTrue(projectId)
                                 .stream()
@@ -262,7 +268,7 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
                 projectMemberRepository.save(member);
         }
 
-        // Get projects collaborated by current user
+        // Get all projects collaborated by current user
         @Override
         @Transactional(readOnly = true)
         public List<ProjectMemberResponseDto> getProjectsByUser() {
@@ -270,8 +276,57 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
                 User currentUser = getAuthenticatedUser();
 
                 return projectMemberRepository
-                                .findAllByUserIdAndActiveTrueAndProject_ActiveTrueOrderByCreatedAtDesc(
-                                                currentUser.getId())
+                                .findAllByUserIdAndActiveTrueOrderByCreatedAtDesc(currentUser.getId())
+                                .stream()
+                                .map(this::mapToResponse)
+                                .toList();
+        }
+
+        // Get all users who have collaborated with current user
+        @Override
+        public List<ProfileResponseDto> getCollaborators() {
+
+                User currentUser = getAuthenticatedUser();
+
+                return projectMemberRepository
+                                .findAllCollaboratorsByUserId(currentUser.getId())
+                                .stream()
+                                .map(user -> {
+
+                                        ProfileResponseDto response = new ProfileResponseDto();
+
+                                        response.setUserId(user.getId());
+                                        response.setUsername(user.getUsername());
+                                        response.setFullName(user.getFullName());
+                                        response.setEmail(user.getEmail());
+
+                                        // Get user's profile information
+                                        profileRepository.findByUserId(user.getId())
+                                                        .ifPresent(profile -> {
+                                                                response.setId(profile.getId());
+                                                                response.setProfileImage(profile.getProfileImage());
+                                                                response.setBio(profile.getBio());
+                                                        });
+
+                                        return response;
+                                })
+                                .toList();
+        }
+
+        // Get another user's project contributions
+        @Override
+        @Transactional(readOnly = true)
+        public List<ProjectMemberResponseDto> getProjectsByUserId(Long userId) {
+
+                // Check whether the user exists and is enabled
+                userRepository.findByIdAndEnabledTrue(userId)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "User not found"));
+
+                // Get all projects the user has participated in
+                return projectMemberRepository
+                                .findAllByUserIdOrderByCreatedAtDesc(userId)
                                 .stream()
                                 .map(this::mapToResponse)
                                 .toList();
@@ -288,6 +343,9 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
                 response.setProjectName(member.getProject().getProjectName());
                 response.setProjectKey(member.getProject().getProjectKey());
 
+                // Project Status
+                response.setProjectStatus(member.getProject().getStatus());
+
                 response.setUserId(member.getUser().getId());
                 response.setUsername(member.getUser().getUsername());
                 response.setEmail(member.getUser().getEmail());
@@ -299,9 +357,28 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
 
                 response.setCreatedAt(member.getCreatedAt());
                 response.setUpdatedAt(member.getUpdatedAt());
+
                 response.setProjectDescription(
                                 member.getProject().getDescription());
 
+                // Get member profile image
+                profileRepository.findByUserId(member.getUser().getId())
+                                .ifPresent(profile -> response.setProfileImage(profile.getProfileImage()));
+                response.setProjectDescription(
+                                member.getProject().getDescription());
+
+                // Get project bug counts
+                Long projectId = member.getProject().getId();
+
+                response.setOpenBugs(
+                                bugRepository.countByProject_IdAndStatusAndActiveTrue(
+                                                projectId,
+                                                com.example.bug_tracking.enums.BugStatus.OPEN));
+
+                response.setResolvedBugs(
+                                bugRepository.countByProject_IdAndStatusAndActiveTrue(
+                                                projectId,
+                                                com.example.bug_tracking.enums.BugStatus.RESOLVED));
                 return response;
         }
 }

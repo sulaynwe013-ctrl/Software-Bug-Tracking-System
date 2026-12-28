@@ -26,12 +26,6 @@ public class BugRequestDto {
 
     private String description;
 
-    private String stepsToReproduce;
-
-    private String expectedResult;
-
-    private String actualResult;
-
     private BugStatus status;
 
     private BugPriority priority;
@@ -41,11 +35,8 @@ public class BugRequestDto {
     @NotNull
     private Long projectId;
 
-    @NotNull
-    private Long reporterId;
-
     private Long assigneeId;
 
-    //To set many labels
+    // To set many labels
     private Set<Long> labelIds;
 }

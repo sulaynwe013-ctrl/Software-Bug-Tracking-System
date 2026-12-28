@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -110,6 +111,19 @@ public class UserController {
                                                 HttpStatus.NOT_FOUND, "User not found"));
 
                 return ResponseEntity.ok(toResponseDto(user));
+        }
+
+        // Search Users by Username or Email
+        @GetMapping("/search")
+        public ResponseEntity<List<UserResponseDto>> searchUsers(
+                        @RequestParam String keyword) {
+
+                List<UserResponseDto> users = userService.searchEnabledUsers(keyword)
+                                .stream()
+                                .map(this::toResponseDto)
+                                .toList();
+
+                return ResponseEntity.ok(users);
         }
 
         // Update User

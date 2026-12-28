@@ -1,4 +1,3 @@
-
 package com.example.bug_tracking.controller;
 
 import org.springframework.http.ResponseEntity;
