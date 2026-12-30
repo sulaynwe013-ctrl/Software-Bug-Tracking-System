@@ -15,6 +15,7 @@ import com.example.bug_tracking.dto.requestDto.ProjectMemberRequestDto;
 import com.example.bug_tracking.dto.requestDto.ProjectMemberRoleRequestDto;
 import com.example.bug_tracking.dto.responseDto.ProfileResponseDto;
 import com.example.bug_tracking.dto.responseDto.ProjectMemberResponseDto;
+import com.example.bug_tracking.enums.NotificationType;
 import com.example.bug_tracking.enums.ProjectRole;
 import com.example.bug_tracking.enums.ProjectStatus;
 import com.example.bug_tracking.models.Project;
@@ -25,6 +26,7 @@ import com.example.bug_tracking.repository.ProfileRepository;
 import com.example.bug_tracking.repository.ProjectMemberRepository;
 import com.example.bug_tracking.repository.ProjectRepository;
 import com.example.bug_tracking.repository.UserRepository;
+import com.example.bug_tracking.service.NotificationService;
 import com.example.bug_tracking.service.ProjectMemberService;
 
 import lombok.RequiredArgsConstructor;
@@ -39,6 +41,7 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
         private final UserRepository userRepository;
         private final ProfileRepository profileRepository;
         private final BugRepository bugRepository;
+        private final NotificationService notificationService;
 
         // Get currently authenticated user from JWT
         private User getAuthenticatedUser() {
@@ -154,6 +157,17 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
                         member.setRemovedAt(null);
                         member.setProjectRole(request.getProjectRole());
 
+                        ProjectMember savedMember = projectMemberRepository.save(member);
+
+                        notificationService.createNotification(
+                                        user.getId(),
+                                        "Added to Project",
+                                        "You have been added to project "
+                                                        + project.getProjectName(),
+                                        NotificationType.PROJECT_MEMBER_ADDED,
+                                        project.getId(),
+                                        "PROJECT");
+
                         return mapToResponse(
                                         projectMemberRepository.save(member));
                 }
@@ -169,6 +183,15 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
 
                 ProjectMember savedMember = projectMemberRepository.save(member);
 
+                notificationService.createNotification(
+                                user.getId(),
+                                "Added to Project",
+                                "You have been added to project "
+                                                + project.getProjectName(),
+                                NotificationType.PROJECT_MEMBER_ADDED,
+                                project.getId(),
+                                "PROJECT");
+
                 return mapToResponse(savedMember);
         }
 
@@ -176,11 +199,11 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
         @Override
         public List<ProjectMemberResponseDto> getMembersByProjectId(Long projectId) {
 
-                // 1. Check whether the project exists and is ACTIVE
-                projectRepository.findByIdAndStatus(projectId, ProjectStatus.ACTIVE)
+                // 1. Check whether the project exists
+                projectRepository.findById(projectId)
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND,
-                                                "Active project not found"));
+                                                "Project not found"));
 
                 // 2. Check whether the current user is an active project member
                 getCurrentProjectMembership(projectId);
@@ -238,6 +261,18 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
 
                 ProjectMember updatedMember = projectMemberRepository.save(member);
 
+                // Notify member about role change
+                notificationService.createNotification(
+                                member.getUser().getId(),
+                                "Project Role Updated",
+                                "Your role in project "
+                                                + member.getProject().getProjectName()
+                                                + " has been changed to "
+                                                + member.getProjectRole(),
+                                NotificationType.PROJECT_ROLE_CHANGED,
+                                member.getProject().getId(),
+                                "PROJECT");
+
                 return mapToResponse(updatedMember);
         }
 
@@ -266,6 +301,16 @@ public class ProjectMemberServiceImpl implements ProjectMemberService {
                 member.setRemovedAt(LocalDateTime.now());
 
                 projectMemberRepository.save(member);
+
+                // Notify removed member
+                notificationService.createNotification(
+                                member.getUser().getId(),
+                                "Removed from Project",
+                                "You have been removed from project "
+                                                + member.getProject().getProjectName(),
+                                NotificationType.PROJECT_MEMBER_REMOVED,
+                                member.getProject().getId(),
+                                "PROJECT");
         }
 
         // Get all projects collaborated by current user

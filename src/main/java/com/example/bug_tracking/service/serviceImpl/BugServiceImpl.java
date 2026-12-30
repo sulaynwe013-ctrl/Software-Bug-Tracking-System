@@ -20,6 +20,7 @@ import com.example.bug_tracking.dto.responseDto.LabelDto;
 import com.example.bug_tracking.enums.BugPriority;
 import com.example.bug_tracking.enums.BugSeverity;
 import com.example.bug_tracking.enums.BugStatus;
+import com.example.bug_tracking.enums.NotificationType;
 import com.example.bug_tracking.enums.ProjectRole;
 import com.example.bug_tracking.enums.ProjectStatus;
 import com.example.bug_tracking.models.Bug;
@@ -38,7 +39,7 @@ import com.example.bug_tracking.repository.ProjectMemberRepository;
 import com.example.bug_tracking.repository.ProjectRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.service.BugService;
-
+import com.example.bug_tracking.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -54,7 +55,7 @@ public class BugServiceImpl implements BugService {
         private final BugStatusHistoryRepository bugStatusHistoryRepository;
         private final BugActivityLogsRepository bugActivityLogsRepository;
         private final ProfileRepository profileRepository;
-
+        private final NotificationService notificationService;
         // ========================================
         // GET AUTHENTICATED USER
         // ========================================
@@ -167,7 +168,23 @@ public class BugServiceImpl implements BugService {
 
                 // 10. Save and return
                 Bug savedBug = bugRepository.save(bug);
+                // Notify assigned user
+                if (savedBug.getAssignee() != null
+                                && !savedBug.getAssignee().getId().equals(reporter.getId())) {
 
+                        notificationService.createNotification(
+                                        savedBug.getAssignee().getId(),
+                                        "New Bug Assigned",
+                                        "You have been assigned "
+                                                        + savedBug.getProject().getProjectKey()
+                                                        + "-"
+                                                        + savedBug.getIssueNumber()
+                                                        + ": "
+                                                        + savedBug.getTitle(),
+                                        NotificationType.BUG_ASSIGNED,
+                                        savedBug.getId(),
+                                        "BUG");
+                }
                 return mapToResponse(savedBug);
         }
 
@@ -201,41 +218,33 @@ public class BugServiceImpl implements BugService {
                 return mapToResponse(bug);
         }
 
-        // ========================================
-        // GET BUGS BY PROJECT
-        // ========================================
-
         @Override
         @Transactional(readOnly = true)
         public List<BugResponseDto> getBugsByProjectId(Long projectId) {
 
-                projectRepository.findByIdAndStatus(projectId, ProjectStatus.ACTIVE)
+                projectRepository.findById(projectId)
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND,
-                                                "Project not found or not active"));
-
-                return bugRepository.findAllByProjectIdAndActiveTrue(projectId)
+                                                "Project not found"));
+                return bugRepository.findAllByProjectId(projectId)
                                 .stream()
                                 .map(this::mapToResponse)
                                 .toList();
-        }
 
-        // ========================================
-        // GET BUGS BY PROJECT AND STATUS
-        // ========================================
+        }
 
         @Override
         @Transactional(readOnly = true)
         public List<BugResponseDto> getBugsByProjectAndStatus(
                         Long projectId, BugStatus status) {
 
-                projectRepository.findByIdAndStatus(projectId, ProjectStatus.ACTIVE)
+                projectRepository.findById(projectId)
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND,
-                                                "Project not found or not active"));
+                                                "Project not found"));
 
                 return bugRepository
-                                .findAllByProjectIdAndStatusAndActiveTrue(projectId, status)
+                                .findAllByProjectIdAndStatus(projectId, status)
                                 .stream()
                                 .map(this::mapToResponse)
                                 .toList();
@@ -252,6 +261,11 @@ public class BugServiceImpl implements BugService {
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND,
                                                 "Bug not found"));
+
+                // Keep previous assignee before updating
+                Long previousAssigneeId = bug.getAssignee() != null
+                                ? bug.getAssignee().getId()
+                                : null;
 
                 // 1. Do not allow moving bug to another project
                 if (!bug.getProject().getId().equals(request.getProjectId())) {
@@ -304,7 +318,25 @@ public class BugServiceImpl implements BugService {
 
                 // 5. Save and return
                 Bug updatedBug = bugRepository.save(bug);
+                // Notify new assignee only when assignment changes
+                if (updatedBug.getAssignee() != null
+                                && !Objects.equals(
+                                                previousAssigneeId,
+                                                updatedBug.getAssignee().getId())) {
 
+                        notificationService.createNotification(
+                                        updatedBug.getAssignee().getId(),
+                                        "New Bug Assigned",
+                                        "You have been assigned "
+                                                        + updatedBug.getProject().getProjectKey()
+                                                        + "-"
+                                                        + updatedBug.getIssueNumber()
+                                                        + ": "
+                                                        + updatedBug.getTitle(),
+                                        NotificationType.BUG_ASSIGNED,
+                                        updatedBug.getId(),
+                                        "BUG");
+                }
                 return mapToResponse(updatedBug);
         }
 
@@ -383,6 +415,43 @@ public class BugServiceImpl implements BugService {
                 history.setChangedBy(currentUser);
 
                 bugStatusHistoryRepository.save(history);
+                // Notify bug reporter
+                if (!currentUser.getId().equals(bug.getReporter().getId())) {
+
+                        notificationService.createNotification(
+                                        bug.getReporter().getId(),
+                                        "Bug Status Updated",
+                                        bug.getProject().getProjectKey()
+                                                        + "-"
+                                                        + bug.getIssueNumber()
+                                                        + " status changed from "
+                                                        + oldStatus
+                                                        + " to "
+                                                        + newStatus,
+                                        NotificationType.BUG_STATUS_CHANGED,
+                                        bug.getId(),
+                                        "BUG");
+                }
+
+                // Notify assigned developer
+                if (bug.getAssignee() != null
+                                && !currentUser.getId().equals(bug.getAssignee().getId())
+                                && !bug.getAssignee().getId().equals(bug.getReporter().getId())) {
+
+                        notificationService.createNotification(
+                                        bug.getAssignee().getId(),
+                                        "Bug Status Updated",
+                                        bug.getProject().getProjectKey()
+                                                        + "-"
+                                                        + bug.getIssueNumber()
+                                                        + " status changed from "
+                                                        + oldStatus
+                                                        + " to "
+                                                        + newStatus,
+                                        NotificationType.BUG_STATUS_CHANGED,
+                                        bug.getId(),
+                                        "BUG");
+                }
 
                 // 10. Save activity log
                 BugActivityLogs activity = new BugActivityLogs();

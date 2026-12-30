@@ -6,7 +6,7 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.HexFormat;
 
-import javax.crypto.Mac;
+import javax.crypto.Mac; 
 import javax.crypto.spec.SecretKeySpec;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -16,12 +16,14 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.bug_tracking.dto.requestDto.ChangePasswordRequestDto;
 import com.example.bug_tracking.dto.requestDto.LoginRequestDto;
 import com.example.bug_tracking.dto.requestDto.RegisterRequestDto;
 import com.example.bug_tracking.dto.requestDto.ResendOtpRequestDto;
@@ -52,7 +54,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final ProfileRepository profileRepository;
-    
+
     @Value("${otp.pepper}")
     private String otpPepper;
 
@@ -312,5 +314,65 @@ public class AuthServiceImpl implements AuthService {
         } catch (Exception ex) {
             throw new IllegalStateException("Could not hash OTP", ex);
         }
+    }
+
+    @Override
+    @Transactional
+    public String changePassword(ChangePasswordRequestDto request) {
+
+        // Get currently authenticated user
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getPrincipal())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first");
+        }
+
+        String username = authentication.getName();
+
+        User user = userRepository.findByUsernameAndEnabledTrue(username)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
+
+        // Check current password
+        if (!passwordEncoder.matches(
+                request.getCurrentPassword(),
+                user.getPassword())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Current password is incorrect");
+        }
+
+        // Check new password confirmation
+        if (!request.getNewPassword()
+                .equals(request.getConfirmNewPassword())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "New password and confirmation do not match");
+        }
+
+        // Prevent using the same password
+        if (passwordEncoder.matches(
+                request.getNewPassword(),
+                user.getPassword())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "New password must be different from current password");
+        }
+
+        // Encode and update password
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+
+        userRepository.save(user);
+
+        return "Password changed successfully";
     }
 }

@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.bug_tracking.dto.requestDto.ChangePasswordRequestDto;
 import com.example.bug_tracking.dto.requestDto.LoginRequestDto;
 import com.example.bug_tracking.dto.requestDto.RegisterRequestDto;
 import com.example.bug_tracking.dto.requestDto.ResendOtpRequestDto;
@@ -56,5 +57,14 @@ public class AuthController {
         AuthResponseDto response = authService.login(request);
 
         return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("/change-password")
+    public ResponseEntity<Map<String, String>> changePassword(
+            @Valid @RequestBody ChangePasswordRequestDto request) {
+
+        String message = authService.changePassword(request);
+
+        return ResponseEntity.ok(Map.of("message", message));
     }
 }
