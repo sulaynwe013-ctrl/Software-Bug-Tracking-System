@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BugTrack - Project Details</title>
+
+    <!-- Shared Light / Dark Theme Script (prevents flash on load) -->
+    <script src="js/theme.js"></script>
+
+    <!-- Bootstrap CSS (needed for modals & responsive helpers) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts (Inter) & Bootstrap Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project_details.css" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-bug-fill"></i>
+                </div>
+                <span>BugTrack</span>
+            </div>
+
+            <div class="sidebar-section">
+                <small class="section-title">WORKSPACE</small>
+
+                <a href="dashboard.html" class="nav-link" data-page="Dashboard">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="projects.html" class="nav-link active">
+                    <i class="bi bi-folder2"></i>
+                    <span>Projects</span>
+                </a>
+
+                <a href="bugs.html" class="nav-link">
+                    <i class="bi bi-bug"></i>
+                    <span>Bugs</span>
+                </a>
+
+                <a href="labels.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Labels</span>
+                </a>
+
+                <a href="members.html" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Members</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <small class="section-title">GENERAL</small>
+
+                <a href="settings.html" class="nav-link" data-page="Settings">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="Help">
+                    <i class="bi bi-question-circle"></i>
+                    <span>Help &amp; Support</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Top Navbar -->
+            <header class="topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h5 class="page-heading" id="pageHeading">Project Details</h5>
+                        <small class="text-muted">Manage members, inspect bugs, and track project health.</small>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme"
+                        title="Switch Light / Dark mode">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                    </button>
+
+                    <button class="icon-button" type="button" aria-label="Notifications" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <!-- User Profile Avatar -->
+                    <button class="topbar-avatar" id="profileBtn" type="button" title="View Profile">
+                        <img id="headerAvatar" src="images/ME-cv1.jpg" alt="Profile">
+                        <span id="userName"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="project-details-content">
+
+                <!-- Single Flat Sheet Container (fewer boxes/cards) -->
+                <div class="bt-sheet">
+
+                    <!-- Top Path & Actions -->
+                    <div class="bt-sheet-topbar">
+                        <div class="bt-breadcrumb">
+                            <span class="badge badge-key" id="projectKey">KEY</span>
+
+                            <span class="badge badge-active" id="projectStatus">ACTIVE</span>
+
+                            <button type="button" class="btn btn-sm btn-outline-success" id="completeProjectBtn"
+                                style="display: none;">
+                                <i class="bi bi-check-circle"></i>
+                                Mark as Completed
+                            </button>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <button type="button" class="btn-outline" id="addMemberBtn">
+                                <i class="bi bi-person-plus"></i>
+                                <span>Add Member</span>
+                            </button>
+                            <button type="button" class="report-bug" id="reportBugBtn">
+                                <i class="bi bi-plus-lg"></i>
+                                <span>Report Bug</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Title, Description & Inline Meta -->
+                    <div class="bt-sheet-hero">
+                        <h1 class="project-title" id="projectName">Project Name</h1>
+                        <p class="project-desc" id="projectDescription"></p>
+                        <div class="bt-meta-inline">
+                            <span class="date-range" id="projectCreatedAt">
+                                <i class="bi bi-calendar3"></i>
+                            </span>
+                            <span class="bt-dot">•</span>
+                            <span class="bt-inline-count" id="projectBugCount">0 Issues</span>
+                        </div>
+                    </div>
+
+                    <!-- Flat Metric Strip (no card borders) -->
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="bi bi-bug"></i> Total Bugs</span>
+                            <span class="stat-value text-dark" id="totalBugs">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="bi bi-exclamation-circle"></i> Open</span>
+                            <span class="stat-value text-warning" id="openBugs">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="bi bi-check-circle"></i> Closed</span>
+                            <span class="stat-value text-success" id="closedBugs">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="bi bi-people"></i> Members</span>
+                            <span class="stat-value text-primary" id="teamMembers">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Clean Underline Tabs (UI navigation only) -->
+                    <div class="bt-tabs" role="tablist">
+                        <button type="button" class="bt-tab active" data-bt-tab="bugs">
+                            Bugs
+                        </button>
+                        <button type="button" class="bt-tab" data-bt-tab="members">
+                            Team Members
+                        </button>
+                    </div>
+
+                    <!-- Bugs Section -->
+                    <section class="bt-panel active" id="panel-bugs">
+                        <div class="bt-panel-head">
+                            <div>
+                                <h2 class="section-title">Project Bugs</h2>
+                                <p class="section-subtitle">Issues tracked under this project</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="bugs-table">
+                                <thead>
+                                    <tr>
+                                        <th>BUG ID</th>
+                                        <th>TITLE</th>
+                                        <th>SEVERITY</th>
+                                        <th>STATUS</th>
+                                        <th>ASSIGNED TO</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="projectBugsTableBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center">
+                                            Loading bugs...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Team Members Section -->
+                    <section class="bt-panel" id="panel-members">
+                        <div class="bt-panel-head">
+                            <div>
+                                <h2 class="section-title">Team Members</h2>
+                                <p class="section-subtitle">People working on this project</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive members-table-wrapper">
+                            <table class="table members-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Member</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined Date</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="membersTableBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center">
+                                            <div class="members-loading">
+                                                <span class="spinner-border spinner-border-sm"></span>
+                                                Loading team members...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+
+                <footer class="footer">
+                    © 2026 BugTrack. All rights reserved.
+                </footer>
+
+            </div>
+
+            <!-- ========================================
+                 REPORT BUG MODAL
+            ======================================== -->
+            <div class="modal fade bt-modal" id="reportBugModal" tabindex="-1" aria-labelledby="reportBugModalLabel"
+                aria-hidden="true">
+
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+                    <div class="modal-content report-bug-modal">
+
+                        <div class="modal-header">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bt-modal-icon">
+                                    <i class="bi bi-bug"></i>
+                                </div>
+                                <div>
+                                    <h5 class="modal-title" id="reportBugModalLabel">
+                                        Report New Bug
+                                    </h5>
+                                    <p class="modal-subtitle">
+                                        Provide details about the issue you found.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <form id="reportBugForm">
+
+                                <div class="mb-3">
+                                    <label for="bugTitle" class="form-label">
+                                        Bug Title <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="bugTitle" placeholder="Enter bug title"
+                                        required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="bugDescription" class="form-label">
+                                        Description
+                                    </label>
+                                    <textarea class="form-control" id="bugDescription" rows="3"
+                                        placeholder="Describe the issue..."></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bugPriority" class="form-label">
+                                            Priority
+                                        </label>
+                                        <select class="form-select" id="bugPriority">
+                                            <option value="LOW">Low</option>
+                                            <option value="MEDIUM" selected>Medium</option>
+                                            <option value="HIGH">High</option>
+                                            <option value="CRITICAL">Critical</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bugSeverity" class="form-label">
+                                            Severity
+                                        </label>
+                                        <select class="form-select" id="bugSeverity">
+                                            <option value="MINOR">Minor</option>
+                                            <option value="MODERATE" selected>Moderate</option>
+                                            <option value="MAJOR">Major</option>
+                                            <option value="CRITICAL">Critical</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="bugAssignee" class="form-label">
+                                        Assigned To
+                                    </label>
+                                    <select class="form-select" id="bugAssignee">
+                                        <option value="">Unassigned</option>
+                                    </select>
+                                    <small class="text-muted">
+                                        Select a Developer or QA Tester.
+                                    </small>
+                                </div>
+
+                                <!-- Bug Labels -->
+                                <div class="mb-2 bug-label-section">
+
+                                    <div class="bug-label-heading">
+                                        <div class="bug-label-icon">
+                                            <i class="bi bi-tags"></i>
+                                        </div>
+
+                                        <div class="bug-label-title">
+                                            <h6>Bug Labels</h6>
+                                            <small>Select existing labels or create new ones</small>
+                                        </div>
+
+                                        <span class="bug-label-count" id="bugLabelCount">
+                                            0 Labels
+                                        </span>
+                                    </div>
+
+                                    <div class="bug-label-list" id="bugLabelList"></div>
+
+                                    <div class="bug-label-add">
+                                        <input type="text" id="bugLabelInput" class="form-control"
+                                            placeholder="Search or enter a new label" list="availableBugLabels"
+                                            maxlength="50" autocomplete="off">
+
+                                        <datalist id="availableBugLabels"></datalist>
+
+                                        <button type="button" class="btn add-bug-label-btn" id="addBugLabelBtn">
+                                            <i class="bi bi-plus-lg"></i>
+                                            Add Label
+                                        </button>
+                                    </div>
+
+                                    <small class="text-muted">
+                                        Existing labels will be reused. New labels will be saved automatically.
+                                    </small>
+
+                                </div>
+                            </form>
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn bt-modal-cancel" data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="btn btn-primary" form="reportBugForm" id="submitBugBtn">
+                                <i class="bi bi-plus-lg"></i>
+                                Submit Bug
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ========================================
+                 ADD MEMBER MODAL
+            ======================================== -->
+            <div class="add-member-modal" id="addMemberModal">
+
+                <div class="add-member-modal-content">
+
+                    <div class="add-member-modal-header">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bt-modal-icon">
+                                <i class="bi bi-person-plus"></i>
+                            </div>
+                            <div>
+                                <h3>Add Project Member</h3>
+                                <p>Find a user and assign a project role.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="modal-close-btn" id="closeAddMemberModal" aria-label="Close">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="add-member-modal-body">
+
+                        <div class="form-group">
+                            <label for="memberSearchInput">Search User</label>
+
+                            <div class="member-search-box">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="memberSearchInput" placeholder="Enter username or email..."
+                                    autocomplete="off">
+                            </div>
+
+                            <div id="memberSearchResults" class="member-search-results">
+                                <p class="search-hint">
+                                    Enter a username or email to find users.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Selected User</label>
+
+                            <div id="selectedMemberContainer" class="selected-member-container">
+                                <span class="text-muted">
+                                    No user selected
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-0">
+                            <label for="newMemberRole">Project Role</label>
+
+                            <select id="newMemberRole">
+                                <option value="DEVELOPER">Developer</option>
+                                <option value="QA_TESTER">QA Tester</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="add-member-modal-footer">
+                        <button type="button" class="btn-cancel" id="cancelAddMember">
+                            Cancel
+                        </button>
+
+                        <button type="button" class="btn-submit" id="confirmAddMember" disabled>
+                            <i class="bi bi-plus-lg"></i>
+                            Add Member
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Lightweight UI-only tab switch (keeps both tables in DOM for existing JS) -->
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll(".bt-tab[data-bt-tab]");
+            const panels = {
+                bugs: document.getElementById("panel-bugs"),
+                members: document.getElementById("panel-members")
+            };
+
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    const target = tab.getAttribute("data-bt-tab");
+                    tabs.forEach((t) => t.classList.toggle("active", t === tab));
+                    Object.entries(panels).forEach(([key, panel]) => {
+                        if (panel) panel.classList.toggle("active", key === target);
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS: Keep this order -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/project_details.js"></script>
+</body>
+
+</html>

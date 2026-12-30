@@ -1,0 +1,1121 @@
+/* ========================================
+   1. GLOBAL & THEME TOKENS
+======================================== */
+
+.profile-page {
+    --pf-primary: var(--primary, #4f46e5);
+    --pf-primary-hover: var(--primary-hover, #4338ca);
+    --pf-primary-soft: var(--primary-soft, rgba(79, 70, 229, 0.12));
+    --pf-accent: var(--accent, #e11d48);
+
+    --pf-surface: var(--surface, #ffffff);
+    --pf-surface-subtle: var(--surface-subtle, #f8fafc);
+    --pf-bg: var(--bg, #f4f6fb);
+    --pf-border: var(--border, #e2e8f0);
+    --pf-text: var(--text, #0f172a);
+    --pf-text-secondary: var(--text-secondary, #334155);
+    --pf-muted: var(--muted, #64748b);
+    --pf-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.05));
+
+    min-height: 100vh;
+    background: var(--pf-bg);
+    color: var(--pf-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.profile-page *,
+.profile-page *::before,
+.profile-page *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.profile-page button,
+.profile-page input,
+.profile-page textarea {
+    font-family: inherit;
+}
+
+
+/* ========================================
+   2. TOP NAVIGATION
+======================================== */
+
+.profile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 68px;
+    padding: 0 6%;
+    background: var(--pf-surface);
+    border-bottom: 1px solid var(--pf-border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pf-text);
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.profile-topbar .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pf-primary);
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-dashboard {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pf-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-dashboard:hover {
+    color: var(--pf-primary);
+}
+
+.topbar-divider {
+    height: 24px;
+    width: 1px;
+    background: var(--pf-border);
+}
+
+.topbar-label {
+    color: var(--pf-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-topbar .icon-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--pf-border);
+    background: var(--pf-surface-subtle);
+    color: var(--pf-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.profile-topbar .icon-button:hover {
+    border-color: var(--pf-primary);
+    color: var(--pf-primary);
+}
+
+
+/* ========================================
+   3. MAIN CONTAINER & HEADER
+======================================== */
+
+.profile-container {
+    width: min(1160px, 90%);
+    margin: 32px auto 60px;
+}
+
+.breadcrumb-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--pf-muted);
+    font-size: 12px;
+}
+
+.breadcrumb-area a {
+    color: var(--pf-muted);
+    text-decoration: none;
+}
+
+.breadcrumb-area a:hover {
+    color: var(--pf-primary);
+}
+
+.breadcrumb-area i {
+    font-size: 9px;
+}
+
+.breadcrumb-area span {
+    color: var(--pf-text);
+    font-weight: 600;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-bottom: 5px;
+    color: var(--pf-text);
+}
+
+.page-heading p {
+    color: var(--pf-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border: 1px solid rgba(22, 163, 106, 0.28);
+    border-radius: 999px;
+    background: rgba(22, 163, 106, 0.1);
+    color: #15803d;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .profile-status {
+    color: #4ade80;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+}
+
+
+/* ========================================
+   4. PROFILE LAYOUT
+======================================== */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 295px minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 92px;
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ========================================
+   5. PROFILE IDENTITY CARD
+======================================== */
+
+.profile-card,
+.sidebar-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    box-shadow: var(--pf-shadow);
+}
+
+.profile-cover {
+    height: 112px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, var(--pf-primary), var(--pf-primary-hover));
+}
+
+.cover-decoration {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+}
+
+.cover-decoration-one {
+    width: 175px;
+    height: 175px;
+    right: -45px;
+    top: -100px;
+}
+
+.cover-decoration-two {
+    width: 120px;
+    height: 120px;
+    right: 45px;
+    top: 55px;
+}
+
+.cover-label {
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+}
+
+.profile-avatar-area {
+    position: relative;
+    width: 98px;
+    height: 98px;
+    margin: -49px auto 0;
+    z-index: 2;
+}
+
+.profile-avatar-wrapper {
+    width: 98px;
+    height: 98px;
+    overflow: hidden;
+    border: 4px solid var(--pf-surface);
+    border-radius: 50%;
+    background: var(--pf-primary-soft);
+}
+
+.profile-avatar,
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pf-primary);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.profile-image {
+    display: block;
+    object-fit: cover;
+}
+
+.profile-image[hidden] {
+    display: none;
+}
+
+.avatar-edit-indicator {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--pf-surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pf-primary);
+    color: #ffffff;
+    font-size: 11px;
+}
+
+.profile-card-content {
+    padding: 12px 20px 22px;
+    text-align: center;
+}
+
+.profile-card-content h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--pf-text);
+    overflow-wrap: anywhere;
+}
+
+.username {
+    color: var(--pf-muted);
+    font-size: 12.5px;
+    margin-bottom: 10px;
+}
+
+.profile-email {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--pf-surface-subtle);
+    border: 1px solid var(--pf-border);
+    color: var(--pf-text-secondary);
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+}
+
+.profile-email i {
+    color: var(--pf-primary);
+}
+
+.image-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.image-actions .btn {
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 7px 12px;
+}
+
+.image-select-btn {
+    background: var(--pf-primary);
+    border-color: var(--pf-primary);
+}
+
+.image-select-btn:hover {
+    background: var(--pf-primary-hover);
+    border-color: var(--pf-primary-hover);
+}
+
+.upload-btn {
+    color: var(--pf-primary);
+    border-color: var(--pf-primary);
+}
+
+.upload-btn:hover:not(:disabled) {
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+}
+
+.remove-image-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(225, 29, 72, 0.25);
+    border-radius: 8px;
+    background: rgba(225, 29, 72, 0.08);
+    color: var(--pf-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.remove-image-btn:hover {
+    background: rgba(225, 29, 72, 0.16);
+}
+
+.image-hint {
+    display: block;
+    margin-top: 11px;
+    color: var(--pf-muted);
+    font-size: 10.5px;
+}
+
+
+/* ========================================
+   6. SIDEBAR NAVIGATION
+======================================== */
+
+.sidebar-card {
+    padding: 18px 14px;
+}
+
+.sidebar-title {
+    padding: 0 10px;
+    margin: 0 0 10px;
+    color: var(--pf-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    color: var(--pf-text-secondary);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-link i {
+    font-size: 15px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--pf-border);
+    margin: 12px 0;
+}
+
+.sidebar-logout {
+    width: 100%;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--pf-accent);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar-logout:hover {
+    background: rgba(225, 29, 72, 0.1);
+}
+
+
+/* ========================================
+   7. CONTENT CARDS & SECTIONS
+======================================== */
+
+.profile-main .content-card {
+    padding: 22px 24px;
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    box-shadow: var(--pf-shadow);
+    scroll-margin-top: 88px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+    font-size: 17px;
+}
+
+.section-heading h3 {
+    margin: 0 0 3px;
+    color: var(--pf-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 12px;
+}
+
+.section-badge,
+.skill-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   8. PERSONAL INFORMATION
+======================================== */
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.information-item label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--pf-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.information-value {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 9px 12px;
+    background: var(--pf-surface-subtle);
+    border: 1px solid var(--pf-border);
+    border-radius: 9px;
+}
+
+.information-value i {
+    color: var(--pf-primary);
+    font-size: 15px;
+}
+
+.information-value p {
+    margin: 0;
+    color: var(--pf-text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ========================================
+   9. BIO & SKILLS
+======================================== */
+
+.profile-main .form-label {
+    color: var(--pf-text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.profile-main .form-control {
+    padding: 12px 14px;
+    border: 1px solid var(--pf-border);
+    border-radius: 9px;
+    background: var(--pf-surface-subtle);
+    color: var(--pf-text);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.profile-main .form-control::placeholder {
+    color: var(--pf-muted);
+}
+
+.profile-main .form-control:focus {
+    border-color: var(--pf-primary);
+    background: var(--pf-surface);
+    color: var(--pf-text);
+    box-shadow: 0 0 0 3px var(--pf-primary-soft);
+}
+
+.bio-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.character-count {
+    color: var(--pf-muted);
+    font-size: 11.5px;
+}
+
+.save-bio-btn,
+.skill-form .btn-primary {
+    padding: 9px 15px;
+    border-radius: 9px;
+    background: var(--pf-primary);
+    border-color: var(--pf-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.save-bio-btn:hover,
+.skill-form .btn-primary:hover {
+    background: var(--pf-primary-hover);
+    border-color: var(--pf-primary-hover);
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.skill-form {
+    margin-bottom: 0;
+}
+
+.skill-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+}
+
+
+/* ========================================
+   10. PROJECT CONTRIBUTIONS & SESSION
+======================================== */
+
+.project-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: var(--pf-surface-subtle);
+    border: 1px solid var(--pf-border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.project-summary-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+    font-size: 20px;
+}
+
+.project-summary-info strong {
+    display: block;
+    color: var(--pf-text);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.project-summary-info span {
+    color: var(--pf-muted);
+    font-size: 11.5px;
+}
+
+.project-summary-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--pf-muted);
+    font-size: 11.5px;
+}
+
+.project-contributions-list {
+    display: grid;
+    gap: 10px;
+}
+
+.project-role-badge {
+    font-size: 12px;
+}
+
+.project-card-title {
+    font-size: 15px;
+}
+
+.project-card-footer {
+    display: flex;
+
+}
+
+.project-empty-state {
+    text-align: center;
+    padding: 26px 16px;
+    border: 1px dashed var(--pf-border);
+    border-radius: 10px;
+    color: var(--pf-muted);
+}
+
+.project-empty-state i {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.project-empty-state h4 {
+    margin: 0 0 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--pf-text);
+}
+
+.logout-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logout-row h4 {
+    margin: 0 0 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--pf-text);
+}
+
+.logout-row p {
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 12px;
+}
+
+.logout-row .btn {
+    flex-shrink: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 4px;
+    color: var(--pf-muted);
+    font-size: 11px;
+}
+
+.profile-footer span:first-child {
+    font-weight: 800;
+}
+
+
+/* ========================================
+   11. RESPONSIVE
+======================================== */
+
+@media (max-width: 991px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-topbar {
+        padding: 0 16px;
+    }
+
+    .topbar-divider,
+    .topbar-label {
+        display: none;
+    }
+
+    .information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-input-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .project-summary-note {
+        margin-left: 0;
+    }
+}
+
+/* ========================================
+   PROJECT CONTRIBUTIONS LIST ITEMS
+======================================== */
+
+.project-contributions-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.project-contributions-list:empty {
+    display: none;
+}
+
+/* Generic card/row support for JS-rendered items */
+.project-contributions-list>* {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 16px;
+    border-radius: 12px;
+    background: var(--pf-surface-subtle);
+    border: 1px solid var(--pf-border);
+    transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* ========================================
+   PROJECT CONTRIBUTION CARDS
+======================================== */
+
+.project-contributions-list .project-contribution-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--pf-surface-subtle);
+    border: 1px solid var(--pf-border);
+    box-shadow: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.project-contributions-list .project-contribution-card:hover {
+    border-color: var(--pf-primary);
+    background: var(--pf-surface);
+    transform: translateY(-2px);
+}
+
+.project-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.project-card-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.project-card-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--pf-text);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.project-card-description {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--pf-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--pf-border);
+}
+
+.project-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+    border: 1px solid rgba(79, 70, 229, 0.22);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+}
+
+[data-theme="dark"] .project-role-badge {
+    border-color: rgba(129, 140, 248, 0.32);
+}
+
+.project-card-footer small {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #059669 !important;
+}
+
+[data-theme="dark"] .project-card-footer small {
+    color: #34d399 !important;
+}
+
+/* ========================================
+   TECHNICAL SKILL CHIPS (.skill-item)
+======================================== */
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.skills-container:empty {
+    display: none;
+}
+
+.skill-item,
+.skill-tag,
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 13px;
+    border-radius: 999px;
+    background: var(--pf-primary-soft);
+    color: var(--pf-primary);
+    border: 1px solid rgba(79, 70, 229, 0.24);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+[data-theme="dark"] .skill-item,
+[data-theme="dark"] .skill-tag,
+[data-theme="dark"] .skill-badge {
+    border-color: rgba(129, 140, 248, 0.32);
+}
+
+.skill-item:hover,
+.skill-tag:hover,
+.skill-badge:hover {
+    background: var(--pf-surface);
+    border-color: var(--pf-primary);
+    transform: translateY(-1px);
+}
+
+.skill-item span,
+.skill-name {
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Remove / delete button inside skill chip */
+.skill-item button,
+.remove-skill-btn,
+.skill-remove-btn {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(79, 70, 229, 0.14);
+    color: var(--pf-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.skill-item button:hover,
+.remove-skill-btn:hover,
+.skill-remove-btn:hover {
+    background: var(--pf-accent);
+    color: #ffffff;
+    transform: scale(1.06);
+}
+
+[data-theme="dark"] .skill-item button,
+[data-theme="dark"] .remove-skill-btn,
+[data-theme="dark"] .skill-remove-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--pf-text);
+}
+
+[data-theme="dark"] .skill-item button:hover,
+[data-theme="dark"] .remove-skill-btn:hover,
+[data-theme="dark"] .skill-remove-btn:hover {
+    background: var(--pf-accent);
+    color: #ffffff;
+}

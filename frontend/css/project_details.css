@@ -1,0 +1,1225 @@
+/* ========================================
+   1. Project Details Layout (Flat Sheet)
+======================================== */
+
+.project-details-content {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 32px 36px;
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.project-details-content *,
+.project-details-content *::before,
+.project-details-content *::after {
+    box-sizing: border-box;
+}
+
+.bt-sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+/* ========================================
+   2. Sheet Topbar & Breadcrumb
+======================================== */
+
+.bt-sheet-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-subtle);
+}
+
+.bt-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bt-sep {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.project-details-content .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.project-details-content .back-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.project-details-content .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.project-details-content .badge-key {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.project-details-content .badge-active {
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+}
+
+.project-details-content .badge-completed {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+[data-theme="dark"] .project-details-content .badge-active {
+    color: #34d399;
+}
+
+/* ========================================
+   3. Header Info & Actions
+======================================== */
+
+.bt-sheet-hero {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-details-content .project-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.project-details-content .project-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 780px;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.bt-meta-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.bt-dot {
+    opacity: 0.6;
+}
+
+.bt-inline-count {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.project-details-content .date-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.project-details-content .report-bug {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--primary);
+    border: none;
+    padding: 8px 15px;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.project-details-content .report-bug:hover {
+    background: var(--primary-hover);
+    color: #ffffff;
+}
+
+.project-details-content .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.project-details-content .btn-outline:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.project-details-content .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.project-details-content .btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+/* ========================================
+   4. Inline Metric Strip (No Cards)
+======================================== */
+
+.project-details-content .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border);
+}
+
+.project-details-content .stat-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    border-right: 1px solid var(--border);
+}
+
+.project-details-content .stat-item:last-child {
+    border-right: none;
+}
+
+.project-details-content .stat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.project-details-content .stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.project-details-content .text-dark {
+    color: var(--text) !important;
+}
+
+.project-details-content .text-warning {
+    color: #d97706 !important;
+}
+
+.project-details-content .text-success {
+    color: #059669 !important;
+}
+
+.project-details-content .text-primary {
+    color: var(--primary) !important;
+}
+
+[data-theme="dark"] .project-details-content .text-warning {
+    color: #fbbf24 !important;
+}
+
+[data-theme="dark"] .project-details-content .text-success {
+    color: #34d399 !important;
+}
+
+/* ========================================
+   5. Underline Tabs & Sections
+======================================== */
+
+.bt-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.bt-tab {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.bt-tab:hover {
+    color: var(--text);
+}
+
+.bt-tab.active {
+    color: var(--primary);
+}
+
+.bt-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.bt-panel {
+    display: none;
+    padding: 20px 24px 24px;
+}
+
+.bt-panel.active {
+    display: block;
+}
+
+.bt-panel-head {
+    margin-bottom: 14px;
+}
+
+.project-details-content .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 2px;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.project-details-content .section-subtitle {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ========================================
+   6. Tables (Bugs & Members)
+======================================== */
+
+.project-details-content .members-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.project-details-content .members-table,
+.project-details-content .bugs-table {
+    width: 100%;
+    min-width: 650px;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.project-details-content .members-table thead th,
+.project-details-content .bugs-table thead th {
+    padding: 11px 14px;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.project-details-content .members-table thead th:first-child,
+.project-details-content .bugs-table thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.project-details-content .members-table thead th:last-child,
+.project-details-content .bugs-table thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.project-details-content .members-table tbody td,
+.project-details-content .bugs-table tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text-secondary);
+    font-size: 13px;
+    vertical-align: middle;
+    background: transparent;
+}
+
+.project-details-content .members-table tbody tr:last-child td,
+.project-details-content .bugs-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.project-details-content .members-table tbody tr:hover td,
+.project-details-content .bugs-table tbody tr:hover td {
+    background: var(--surface-subtle);
+}
+
+.project-details-content .member-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.project-details-content .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.project-details-content .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-details-content .member-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+}
+
+.project-details-content .member-email,
+.project-details-content .member-joined-date {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.project-details-content .role-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.project-details-content .role-manager {
+    background: rgba(168, 85, 247, 0.14);
+    color: #7e22ce;
+}
+
+.project-details-content .role-dev {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.project-details-content .role-tester {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+}
+
+[data-theme="dark"] .project-details-content .role-manager {
+    color: #d8b4fe;
+}
+
+[data-theme="dark"] .project-details-content .role-tester {
+    color: #fbbf24;
+}
+
+.project-details-content .member-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.project-details-content .member-action-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.project-details-content .member-action-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.project-details-content .members-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 12px 0;
+}
+
+/* ========================================
+   7. Modals (Report Bug & Add Member)
+======================================== */
+
+.bt-modal .modal-content {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.bt-modal .modal-header {
+    padding: 18px 22px;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+}
+
+.bt-modal-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.bt-modal .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.bt-modal .modal-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 2px 0 0;
+}
+
+[data-theme="dark"] .bt-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+.bt-modal .modal-body {
+    padding: 20px 22px;
+}
+
+.bt-modal .form-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.bt-modal .form-control,
+.bt-modal .form-select {
+    background: var(--surface-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.bt-modal .form-control:focus,
+.bt-modal .form-select:focus {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.bt-modal .modal-footer {
+    padding: 14px 22px;
+    background: var(--surface-subtle);
+    border-top: 1px solid var(--border);
+    gap: 8px;
+}
+
+.bt-modal-cancel {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bug-label-section {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.bug-label-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.bug-label-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bug-label-title h6 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.bug-label-title small {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.bug-label-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.bug-label-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.bug-label-add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.add-bug-label-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.add-bug-label-btn:hover {
+    background: var(--primary-hover);
+    color: #ffffff;
+}
+
+.add-member-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 1200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.add-member-modal.show,
+.add-member-modal.active {
+    display: flex;
+}
+
+.add-member-modal-content {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.3);
+}
+
+.add-member-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 22px;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+}
+
+.add-member-modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.add-member-modal-header p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.modal-close-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.add-member-modal-body {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.add-member-modal-body .form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.member-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.member-search-box i {
+    color: var(--muted);
+}
+
+.member-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.member-search-results {
+    margin-top: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    background: var(--surface-subtle);
+}
+
+.search-hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.selected-member-container {
+    padding: 10px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    background: var(--surface-subtle);
+    font-size: 13px;
+}
+
+.add-member-modal-body select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.add-member-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 22px;
+    background: var(--surface-subtle);
+    border-top: 1px solid var(--border);
+}
+
+.add-member-modal-footer .btn-cancel {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-member-modal-footer .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-member-modal-footer .btn-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   User Search Results & Selected Member
+======================================== */
+
+.member-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.search-result-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.search-result-item:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.search-result-item .avatar,
+.selected-member-info .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.search-result-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.search-result-info strong,
+.selected-member-info strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-info span,
+.selected-member-info span {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-item i {
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.search-result-item:hover i {
+    color: var(--primary);
+    transform: scale(1.06);
+}
+
+/* Selected Member Box */
+.selected-member-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.selected-member-info>div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* ========================================
+   Member Action Dropdown Menu
+======================================== */
+
+.project-details-content .member-actions {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.project-details-content .member-action-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 170px;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    z-index: 1050;
+    flex-direction: column;
+    gap: 2px;
+}
+
+[data-theme="dark"] .project-details-content .member-action-menu {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.project-details-content .member-action-menu.show,
+.project-details-content .member-action-menu.open {
+    display: flex;
+}
+
+.project-details-content .member-action-menu button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.project-details-content .member-action-menu button:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.project-details-content .member-action-menu button.delete-action {
+    color: var(--accent);
+}
+
+.project-details-content .member-action-menu button.delete-action:hover {
+    background: rgba(225, 29, 72, 0.12);
+    color: var(--accent);
+}
+
+/* Ensure table overflow doesn't clip open dropdowns */
+.project-details-content .members-table-wrapper {
+    overflow: visible;
+}
+
+/* ========================================
+   Selected Bug Label Chips
+======================================== */
+
+.bug-label-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 28px;
+}
+
+.bug-label-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px 5px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bug-label-tag:hover {
+    border-color: var(--primary);
+}
+
+.bug-label-tag span {
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove-label-btn {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(79, 70, 229, 0.14);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.remove-label-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+    transform: scale(1.06);
+}
+
+[data-theme="dark"] .remove-label-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
+}
+
+[data-theme="dark"] .remove-label-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+/* ========================================
+   8. Responsive
+======================================== */
+
+@media (max-width: 991px) {
+    .project-details-content {
+        padding: 20px 20px 32px;
+    }
+
+    .project-details-content .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-details-content .stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .project-details-content .stat-item:nth-child(1),
+    .project-details-content .stat-item:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* ========================================
+   Selected Bug Label Chips
+======================================== */
+
+    .bug-label-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-height: 28px;
+    }
+
+    .bug-label-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 8px 5px 12px;
+        border-radius: 999px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border: 1px solid rgba(99, 102, 241, 0.28);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bug-label-tag:hover {
+        border-color: var(--primary);
+    }
+
+    .bug-label-tag span {
+        max-width: 180px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .remove-label-btn {
+        width: 18px;
+        height: 18px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: rgba(79, 70, 229, 0.14);
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .remove-label-btn:hover {
+        background: var(--accent);
+        color: #ffffff;
+        transform: scale(1.06);
+    }
+
+    [data-theme="dark"] .remove-label-btn {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--text);
+    }
+
+    [data-theme="dark"] .remove-label-btn:hover {
+        background: var(--accent);
+        color: #ffffff;
+    }
+}
+
+@media (max-width: 576px) {
+    .project-details-content {
+        padding: 16px 14px 28px;
+    }
+
+    .project-details-content .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-details-content .stat-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .project-details-content .stat-item:last-child {
+        border-bottom: none;
+    }
+
+    .bt-sheet-topbar,
+    .bt-sheet-hero,
+    .bt-panel {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .bt-tabs {
+        padding: 0 16px;
+    }
+}

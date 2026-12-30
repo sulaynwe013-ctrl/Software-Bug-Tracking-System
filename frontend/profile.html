@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | BugTrack</title>
+
+    <!-- Global Theme Script (before CSS to prevent flash) -->
+    <script src="js/theme.js"></script>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared & Profile CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+    <div class="profile-page">
+
+        <!-- Top Navigation -->
+        <header class="profile-topbar">
+
+            <a href="dashboard.html" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-bug-fill"></i>
+                </span>
+                <span>BugTrack</span>
+            </a>
+
+            <div class="topbar-right">
+
+                <a href="dashboard.html" class="back-dashboard">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+
+                <div class="topbar-divider"></div>
+
+                <button type="button" class="icon-button" id="themeToggle" aria-label="Toggle color theme"
+                    title="Switch Light / Dark mode">
+                    <i class="bi bi-moon-stars" id="themeIcon"></i>
+                </button>
+
+                <div class="topbar-label">
+                    Account Settings
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="profile-container">
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb-area">
+                <a href="dashboard.html">Dashboard</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>My Profile</span>
+            </div>
+
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information and account settings.</p>
+                </div>
+
+                <div class="profile-status">
+                    <span class="status-dot"></span>
+                    Account Profile
+                </div>
+
+            </div>
+
+
+            <!-- Message -->
+            <div id="messageBox" class="alert d-none" role="alert"></div>
+
+
+            <!-- Profile Layout -->
+            <div class="profile-layout">
+
+
+                <!-- LEFT COLUMN -->
+                <aside class="profile-sidebar">
+
+                    <!-- Profile Card -->
+                    <section class="profile-card">
+
+                        <div class="profile-cover">
+                            <div class="cover-decoration cover-decoration-one"></div>
+                            <div class="cover-decoration cover-decoration-two"></div>
+
+                            <span class="cover-label">
+                                <i class="bi bi-person-badge"></i>
+                                MY ACCOUNT
+                            </span>
+                        </div>
+
+
+                        <div class="profile-avatar-area">
+
+                            <div class="profile-avatar-wrapper">
+
+                                <div class="profile-avatar" id="avatarFallback">
+                                    U
+                                </div>
+
+                                <img id="profileImage" class="profile-image" alt="Profile picture" hidden>
+
+                            </div>
+
+                            <span class="avatar-edit-indicator">
+                                <i class="bi bi-camera-fill"></i>
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-card-content">
+
+                            <h2 id="displayFullName">Loading...</h2>
+
+                            <p id="displayUsername" class="username">
+                                @username
+                            </p>
+
+                            <div class="profile-email">
+                                <i class="bi bi-envelope"></i>
+                                <span id="displayEmail"></span>
+                            </div>
+
+
+                            <!-- Image Actions -->
+                            <div class="image-actions">
+
+                                <label for="imageInput" class="btn btn-primary image-select-btn">
+                                    <i class="bi bi-camera"></i>
+                                    Change Photo
+                                </label>
+
+                                <input type="file" id="imageInput" accept="image/png,image/jpeg" hidden>
+
+                                <button type="button" id="uploadImageBtn" class="btn btn-outline-primary upload-btn"
+                                    disabled>
+                                    Upload
+                                </button>
+
+                                <button type="button" id="removeImageBtn" class="remove-image-btn"
+                                    title="Remove profile image">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+
+                            </div>
+
+                            <p class="image-hint">
+                                JPG or PNG. Maximum 5 MB.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Account Navigation -->
+                    <section class="sidebar-card">
+
+                        <h3 class="sidebar-title">ACCOUNT</h3>
+
+                        <a href="#personalInformation" class="sidebar-link active">
+                            <i class="bi bi-person"></i>
+                            Personal Information
+                        </a>
+
+                        <a href="#aboutMe" class="sidebar-link">
+                            <i class="bi bi-card-text"></i>
+                            About Me
+                        </a>
+
+                        <a href="#skillsSection" class="sidebar-link">
+                            <i class="bi bi-code-slash"></i>
+                            Skills
+                        </a>
+
+                        <a href="#projectsSection" class="sidebar-link">
+                            <i class="bi bi-kanban"></i>
+                            Projects
+                        </a>
+
+                        <div class="sidebar-divider"></div>
+
+                        <button type="button" id="logoutBtn" class="sidebar-logout">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Logout
+                        </button>
+
+                    </section>
+
+                </aside>
+
+
+
+                <!-- RIGHT COLUMN -->
+                <div class="profile-main">
+
+
+                    <!-- Personal Information -->
+                    <section class="content-card" id="personalInformation">
+
+                        <div class="section-heading">
+
+                            <div class="section-title-group">
+                                <div class="section-icon">
+                                    <i class="bi bi-person-vcard"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Personal Information</h3>
+                                    <p>Your basic account information</p>
+                                </div>
+                            </div>
+
+                            <span class="section-badge">
+                                <i class="bi bi-shield-check"></i>
+                                Account Details
+                            </span>
+
+                        </div>
+
+
+                        <div class="information-grid">
+
+                            <div class="information-item">
+                                <label>Username</label>
+
+                                <div class="information-value">
+                                    <i class="bi bi-at"></i>
+                                    <p id="usernameValue">-</p>
+                                </div>
+                            </div>
+
+
+                            <div class="information-item">
+                                <label>Full Name</label>
+
+                                <div class="information-value">
+                                    <i class="bi bi-person"></i>
+                                    <p id="fullNameValue">-</p>
+                                </div>
+                            </div>
+
+
+                            <div class="information-item full-width">
+                                <label>Email Address</label>
+
+                                <div class="information-value">
+                                    <i class="bi bi-envelope"></i>
+                                    <p id="emailValue">-</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- About Me -->
+                    <section class="content-card" id="aboutMe">
+
+                        <div class="section-heading">
+
+                            <div class="section-title-group">
+                                <div class="section-icon">
+                                    <i class="bi bi-card-text"></i>
+                                </div>
+
+                                <div>
+                                    <h3>About Me</h3>
+                                    <p>Introduce yourself to your team members</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <form id="bioForm">
+
+                            <label for="bioInput" class="form-label">
+                                Personal Bio
+                            </label>
+
+                            <textarea id="bioInput" class="form-control" rows="5" maxlength="1000"
+                                placeholder="Write a short introduction about yourself, your interests, or your professional background..."></textarea>
+
+
+                            <div class="bio-footer">
+
+                                <span class="character-count">
+                                    <span id="bioCount">0</span> / 1000 characters
+                                </span>
+
+                                <button type="submit" id="saveBioBtn" class="btn btn-primary save-bio-btn">
+
+                                    <i class="bi bi-check2-circle"></i>
+                                    Save Changes
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <!-- Skills Section -->
+
+                    <section class="content-card skills-card" id="skillsSection">
+
+                        <div class="section-heading">
+
+                            <div class="section-title-group">
+                                <div class="section-icon">
+                                    <i class="bi bi-code-square"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Technical Skills</h3>
+                                    <p>Technologies and tools you work with</p>
+                                </div>
+                            </div>
+
+                            <span class="skill-count" id="skillCount">0 Skills</span>
+
+                        </div>
+                        <!-- Skills List -->
+                        <div id="skillsContainer" class="skills-container">
+
+                            <p class="text-muted">Loading skills...</p>
+
+                        </div>
+
+                        <!-- Add Skill Form -->
+                        <form id="skillForm" class="skill-form">
+
+                            <div class="skill-input-wrapper">
+
+                                <input type="text" id="skillInput" class="form-control"
+                                    placeholder="Enter a skill (e.g. Java, Spring Boot)" maxlength="100" required>
+
+                                <button type="submit" class="btn btn-primary" id="addSkillBtn">
+                                    <i class="bi bi-plus-lg"></i>
+                                    Add Skill
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                    </section>
+
+
+                    <!-- Projects -->
+                    <section class="content-card" id="projectsSection">
+
+                        <div class="section-heading">
+
+                            <div class="section-title-group">
+                                <div class="section-icon">
+                                    <i class="bi bi-kanban"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Project Contributions</h3>
+                                    <p>Your collaboration and project activity</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="project-summary">
+
+                            <div class="project-summary-icon">
+                                <i class="bi bi-folder2-open"></i>
+                            </div>
+
+                            <div class="project-summary-info">
+                                <strong id="projectCount">—</strong>
+                                <span>Projects collaborated</span>
+                            </div>
+
+                            <div class="project-summary-note">
+                                <i class="bi bi-info-circle"></i>
+                                <span>Based on your project memberships</span>
+                            </div>
+
+                        </div>
+                        <!-- Project List -->
+                        <div class="project-contributions-list" id="projectContributionsList">
+
+                            <!-- Project cards will be rendered here -->
+
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="project-empty-state" id="projectEmptyState" hidden>
+
+                            <i class="bi bi-folder2"></i>
+
+                            <h4>No Projects Yet</h4>
+
+                            <p>You haven't collaborated on any projects yet.</p>
+
+                        </div>
+                    </section>
+
+
+
+                    <!-- Account Security -->
+                    <section class="content-card security-card">
+
+                        <div class="section-heading">
+
+                            <div class="section-title-group">
+                                <div class="section-icon">
+                                    <i class="bi bi-shield-lock"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Account Session</h3>
+                                    <p>Manage your current login session</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="logout-row">
+
+                            <div>
+                                <h4>Sign out of BugTrack</h4>
+                                <p>You will need to log in again to access your account.</p>
+                            </div>
+
+                            <button type="button" class="btn btn-outline-danger" id="logoutBtnSecondary">
+
+                                <i class="bi bi-box-arrow-right"></i>
+                                Logout
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Footer -->
+                    <footer class="profile-footer">
+                        <span>BugTrack</span>
+                        <span>Profile &amp; Account Settings</span>
+                    </footer>
+
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

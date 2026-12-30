@@ -1,0 +1,366 @@
+/* ========================================
+   SETTINGS PAGE (FLAT SECTIONS + DARK SYNC)
+======================================== */
+
+:root {
+    --settings-accent: #3b82f6;
+    --settings-accent-soft: rgba(59, 130, 246, 0.12);
+    --settings-accent-hover: rgba(59, 130, 246, 0.08);
+    --settings-surface: transparent;
+    --settings-surface-subtle: rgba(148, 163, 184, 0.08);
+    --settings-border: var(--border-color, #e5e7eb);
+    --settings-text: var(--text-primary, #111827);
+    --settings-text-secondary: var(--text-secondary, #4b5563);
+    --settings-muted: var(--text-muted, #6b7280);
+    --settings-radius-item: 8px;
+    --settings-radius-btn: 7px;
+}
+
+/* Sync dark mode across common theme conventions without touching JS */
+:root[data-theme="dark"],
+:root[data-bs-theme="dark"],
+html.dark-theme,
+html.dark,
+body.dark-theme,
+body.dark,
+[data-theme="dark"] .app-wrapper,
+[data-bs-theme="dark"] .app-wrapper,
+.dark-theme .app-wrapper {
+    --settings-surface: transparent;
+    --settings-surface-subtle: rgba(148, 163, 184, 0.09);
+    --settings-border: var(--border-color, #27303f);
+    --settings-text: var(--text-primary, #f3f4f6);
+    --settings-text-secondary: var(--text-secondary, #cbd5e1);
+    --settings-muted: var(--text-muted, #94a3b8);
+    --settings-accent-soft: rgba(96, 165, 250, 0.16);
+    --settings-accent-hover: rgba(96, 165, 250, 0.10);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Main Layout */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+}
+
+/* Flat Settings Rail (replaces boxed card nav) */
+
+.settings-navigation {
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 12px 4px 0;
+    border-right: 1px solid var(--settings-border);
+    background: transparent;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: var(--settings-radius-item);
+    color: var(--settings-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    background: transparent;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.settings-nav-item i {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.settings-nav-item:hover {
+    background: var(--settings-surface-subtle);
+    color: var(--settings-text);
+}
+
+.settings-nav-item.active,
+.settings-nav-item[aria-current="true"] {
+    background: var(--settings-accent-soft);
+    color: var(--settings-accent);
+    font-weight: 600;
+}
+
+.settings-nav-item:focus-visible,
+.settings-outline-btn:focus-visible,
+.theme-option:focus-visible {
+    outline: 2px solid var(--settings-accent);
+    outline-offset: 2px;
+}
+
+/* Flat Settings Sections (no heavy card boxes) */
+
+.settings-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+    background: transparent;
+}
+
+.settings-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--settings-border);
+    border-radius: 0;
+    box-shadow: none;
+    padding-bottom: 24px;
+    scroll-margin-top: 90px;
+}
+
+.settings-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.settings-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--settings-border);
+    background: transparent;
+}
+
+.settings-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--settings-radius-item);
+    background: var(--settings-accent-soft);
+    color: var(--settings-accent);
+    font-size: 17px;
+}
+
+.settings-card-header h5 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--settings-text);
+}
+
+.settings-card-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--settings-muted);
+}
+
+.settings-card-body {
+    padding: 0;
+    background: transparent;
+}
+
+/* Rows */
+
+.settings-info-row,
+.settings-action-row {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--settings-border);
+    background: transparent;
+}
+
+.settings-info-row:last-child,
+.settings-action-row:last-child {
+    border-bottom: none;
+}
+
+.settings-info-row strong,
+.settings-action-row strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--settings-text);
+}
+
+.settings-info-row small,
+.settings-action-row small {
+    display: block;
+    margin-top: 3px;
+    color: var(--settings-muted);
+    font-size: 12px;
+}
+
+.settings-info-row>span {
+    max-width: 55%;
+    overflow-wrap: anywhere;
+    text-align: right;
+    color: var(--settings-text-secondary);
+    font-size: 13px;
+}
+
+/* Buttons */
+
+.settings-outline-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid var(--settings-border);
+    border-radius: var(--settings-radius-btn);
+    background: transparent;
+    color: var(--settings-text);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.settings-outline-btn:hover:not(:disabled) {
+    border-color: var(--settings-accent);
+    color: var(--settings-accent);
+    background: var(--settings-accent-hover);
+}
+
+.settings-outline-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Theme Options */
+
+.theme-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 90px;
+    padding: 8px 13px;
+    border: 1px solid var(--settings-border);
+    border-radius: var(--settings-radius-item);
+    background: transparent;
+    color: var(--settings-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.theme-option i {
+    font-size: 15px;
+}
+
+.theme-option:hover {
+    border-color: var(--settings-accent);
+    color: var(--settings-accent);
+    background: var(--settings-accent-hover);
+}
+
+.theme-option.active {
+    border-color: var(--settings-accent);
+    background: var(--settings-accent-soft);
+    color: var(--settings-accent);
+    font-weight: 600;
+}
+
+/* Status & Notes */
+
+.settings-coming-soon {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--settings-surface-subtle);
+    color: var(--settings-muted);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.settings-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-left: 3px solid var(--settings-accent);
+    border-radius: 0 var(--settings-radius-item) var(--settings-radius-item) 0;
+    background: var(--settings-accent-soft);
+    color: var(--settings-text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.settings-note i {
+    color: var(--settings-accent);
+    font-size: 15px;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0 0 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--settings-border);
+    }
+
+    .settings-nav-item {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 576px) {
+    .settings-sections {
+        gap: 24px;
+    }
+
+    .settings-info-row,
+    .settings-action-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .settings-info-row>span {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .theme-options {
+        width: 100%;
+    }
+
+    .theme-option {
+        flex: 1;
+    }
+}
