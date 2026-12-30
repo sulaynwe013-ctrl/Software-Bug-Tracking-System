@@ -59,7 +59,7 @@ html {
     justify-content: space-between;
 }
 
-.profile-topbar .brand {
+.profile-topbar .brand-logo {
     display: flex;
     align-items: center;
     gap: 10px;

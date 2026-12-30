@@ -12,5 +12,5 @@ public class DashboardSummaryResponseDto {
     private long totalProjects;
     private long totalBugs;
     private long openBugs;
-    private long resolvedBugs;
+    private long closedBugs;
 }

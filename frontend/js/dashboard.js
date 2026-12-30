@@ -27,12 +27,12 @@ async function loadDashboardSummary() {
             openBugs.textContent = summary.openBugs;
         }
 
-        // Resolved Bugs
-        const resolvedBugs = document.getElementById("resolvedBugs");
-        if (resolvedBugs) {
-            resolvedBugs.textContent = summary.resolvedBugs;
-        }
+        // Closed Bugs
+        const closedBugs = document.getElementById("closedBugs");
 
+        if (closedBugs) {
+            closedBugs.textContent = summary.closedBugs;
+        }
     } catch (error) {
 
         console.error("Dashboard Summary Error:", error);
