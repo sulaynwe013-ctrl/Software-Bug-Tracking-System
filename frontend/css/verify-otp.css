@@ -1,0 +1,322 @@
+/* ========================================
+   VERIFY EMAIL / OTP PAGE
+   BugTrack - Blue Theme
+======================================== */
+
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--background, #f4f7fb);
+    color: var(--text, #1e293b);
+}
+
+/* Theme Variables */
+:root {
+    --background: #f4f7fb;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --text: #1e293b;
+    --text-secondary: #475569;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-soft: #edf0f4;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.10);
+    --shadow-sm: 0 10px 35px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="dark"] {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-subtle: #263449;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-soft: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.15);
+    --shadow-sm: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Main Container */
+.auth-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    background: var(--background);
+    transition: background-color 0.2s ease;
+}
+
+/* OTP Card */
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 34px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Brand */
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    margin-bottom: 32px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand-name {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Heading */
+.auth-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.auth-heading h1 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.auth-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+/* Message */
+.message {
+    display: none;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message:not(:empty) {
+    display: block;
+}
+
+.message.success {
+    color: #047857;
+    background: rgba(16, 185, 129, 0.10);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="dark"] .message.success {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.message.error {
+    color: #be123c;
+    background: rgba(225, 29, 72, 0.08);
+    border: 1px solid rgba(225, 29, 72, 0.22);
+}
+
+[data-theme="dark"] .message.error {
+    color: #fda4af;
+    background: rgba(225, 29, 72, 0.12);
+}
+
+/* Form */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* OTP Input */
+.otp-input {
+    width: 100%;
+    height: 58px;
+    padding: 10px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    text-align: center;
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.otp-input::placeholder {
+    color: var(--muted);
+    opacity: 0.55;
+    letter-spacing: 12px;
+}
+
+.otp-input:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Verify Button */
+.primary-btn {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.primary-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Resend Code */
+.resend-area {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.resend-btn {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 6px 9px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.resend-btn:hover:not(:disabled) {
+    color: var(--primary-hover);
+    background: var(--primary-soft);
+}
+
+.resend-btn:disabled {
+    color: var(--muted);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Footer */
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 19px;
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+}
+
+.auth-footer a {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+    color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 22px;
+        border-radius: 13px;
+    }
+
+    .auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .auth-heading p {
+        font-size: 13px;
+    }
+
+    .otp-input {
+        height: 54px;
+        font-size: 23px;
+        letter-spacing: 10px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugTrack - Help & Support</title>
+
+    <!-- Shared Theme Script -->
+    <script src="js/theme.js"></script>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/help.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-bug-fill"></i>
+                </div>
+                <span>BugTrack</span>
+            </div>
+
+            <div class="sidebar-section">
+                <small class="section-title">WORKSPACE</small>
+
+                <a href="dashboard.html" class="nav-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="projects.html" class="nav-link">
+                    <i class="bi bi-folder2"></i>
+                    <span>Projects</span>
+                </a>
+
+                <a href="bugs.html" class="nav-link">
+                    <i class="bi bi-bug"></i>
+                    <span>Bugs</span>
+                </a>
+
+                <a href="labels.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Labels</span>
+                </a>
+
+                <a href="members.html" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Members</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <small class="section-title">GENERAL</small>
+
+                <a href="settings.html" class="nav-link" data-page="Settings">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-link active" data-page="Help">
+                    <i class="bi bi-question-circle"></i>
+                    <span>Help &amp; Support</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Top Navbar -->
+            <header class="topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h5 class="page-heading" id="pageHeading">Help &amp; Support</h5>
+                        <small class="text-muted">
+                            Find answers and learn how to use BugTrack.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                    </button>
+
+                    <button class="icon-button" type="button" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <button class="topbar-avatar" id="profileBtn" type="button" title="View Profile">
+                        <img id="headerAvatar" src="images/user.png" alt="Profile">
+                        <span id="userName"></span>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Help Content -->
+            <section class="dashboard-content help-content">
+
+                <!-- Single Workspace Sheet -->
+                <div class="help-sheet">
+
+                    <!-- Hero Header (Search box removed) -->
+                    <div class="help-hero">
+
+                        <div class="help-hero-content">
+                            <span class="help-eyebrow">
+                                <i class="bi bi-life-preserver"></i>
+                                BUGTRACK SUPPORT CENTER
+                            </span>
+
+                            <h2>How can we help you?</h2>
+
+                            <p>
+                                Explore quick answers below, follow our step-by-step user guides,
+                                or reach out directly if you need help with your workspace.
+                            </p>
+                        </div>
+
+                        <div class="help-hero-icon" aria-hidden="true">
+                            <i class="bi bi-headset"></i>
+                        </div>
+
+                    </div>
+
+                    <!-- Frequently Asked Questions (Curated & Detailed) -->
+                    <section class="help-section" id="faqSection">
+
+                        <div class="help-section-heading">
+                            <div>
+                                <h4>Frequently Asked Questions</h4>
+                                <p>Detailed answers to the most common questions about using BugTrack.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion help-accordion" id="staticFaqAccordion">
+
+                            <!-- FAQ 1 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                                        How do I create a new project and start tracking bugs?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show"
+                                    data-bs-parent="#staticFaqAccordion">
+                                    <div class="accordion-body">
+                                        <span class="help-faq-category">Projects</span>
+                                        <p class="mb-0">
+                                            Go to the <strong>Projects</strong> page from the left sidebar and click
+                                            <strong>New Project</strong>. Enter a clear project name, a short issue key
+                                            (for example, <code>WEB</code> or <code>API</code>), and a brief
+                                            description. Once created, open the project to add team members and submit
+                                            your first bug report under it. Every bug reported in that project will
+                                            automatically receive a structured issue key so your team can reference it
+                                            easily.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 2 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                                        How do I report a bug with complete details?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#staticFaqAccordion">
+                                    <div class="accordion-body">
+                                        <span class="help-faq-category">Bugs</span>
+                                        <p class="mb-0">
+                                            Open a project and click <strong>Report New Bug</strong>. Write a specific
+                                            <strong>Bug Title</strong>, then explain what happened, how to reproduce it,
+                                            and what you expected in the <strong>Description</strong>. Set the
+                                            <strong>Priority</strong> (how urgently it should be fixed) and
+                                            <strong>Severity</strong> (how strongly it affects the app), assign a
+                                            developer or QA tester if known, and attach relevant <strong>Labels</strong>
+                                            such as <code>ui</code>, <code>backend</code>, or <code>mobile</code>.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 3 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                                        How do bug statuses, priorities, and labels work together?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#staticFaqAccordion">
+                                    <div class="accordion-body">
+                                        <span class="help-faq-category">Workflow</span>
+                                        <p class="mb-0">
+                                            <strong>Status</strong> tracks progress from <em>Open</em> →
+                                            <em>In Progress</em> → <em>Resolved</em> (or <em>Closed</em>).
+                                            <strong>Priority</strong> helps your team decide which bugs to fix first
+                                            (Low, Medium, High, Critical). <strong>Labels</strong> act as flexible tags
+                                            that group related issues across your project, making it easy to filter all
+                                            UI, API, or database bugs from the <strong>Bugs</strong> or
+                                            <strong>Labels</strong> pages.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 4 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                                        How do I invite collaborators and assign bugs to them?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#staticFaqAccordion">
+                                    <div class="accordion-body">
+                                        <span class="help-faq-category">Members</span>
+                                        <p class="mb-0">
+                                            Open the <strong>Members</strong> page to search for registered BugTrack
+                                            users and view their profiles and skills. Inside any project's details page,
+                                            click <strong>Add Member</strong> to include them in the project team. Once
+                                            added, their name will appear in the <strong>Assigned To</strong> dropdown
+                                            when creating or editing a bug.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 5 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                                        How can I switch between Light and Dark mode or update my profile?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#staticFaqAccordion">
+                                    <div class="accordion-body">
+                                        <span class="help-faq-category">Account</span>
+                                        <p class="mb-0">
+                                            Click the moon/sun icon in the top navigation bar at any time to switch
+                                            between <strong>Light Mode</strong> and <strong>Dark Mode</strong>—your
+                                            preference is saved automatically across pages. To update your profile
+                                            picture, bio, or skills, click your avatar in the top-right corner to open
+                                            your profile page.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- User Guide -->
+                    <section class="help-section" id="userGuideSection">
+
+                        <div class="help-section-heading">
+                            <div>
+                                <h4>User Guides</h4>
+                                <p>Learn the basic workflow of BugTrack.</p>
+                            </div>
+                        </div>
+
+                        <div class="help-guide-grid">
+
+                            <article class="help-guide-card">
+                                <div class="help-guide-icon">
+                                    <i class="bi bi-folder-plus"></i>
+                                </div>
+                                <div>
+                                    <h5>Getting Started with Projects</h5>
+                                    <p>Learn how to create projects and organize your development work.</p>
+                                    <a href="projects.html">
+                                        Go to Projects
+                                        <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <article class="help-guide-card">
+                                <div class="help-guide-icon">
+                                    <i class="bi bi-bug"></i>
+                                </div>
+                                <div>
+                                    <h5>Bug Tracking Workflow</h5>
+                                    <p>Learn how to report bugs, assign them, and follow their status.</p>
+                                    <a href="bugs.html">
+                                        Go to Bugs
+                                        <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <article class="help-guide-card">
+                                <div class="help-guide-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <div>
+                                    <h5>Working with Members</h5>
+                                    <p>Find your collaborators and view their profile information.</p>
+                                    <a href="members.html">
+                                        Go to Members
+                                        <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <article class="help-guide-card">
+                                <div class="help-guide-icon">
+                                    <i class="bi bi-tags"></i>
+                                </div>
+                                <div>
+                                    <h5>Using Labels</h5>
+                                    <p>Browse labels and find related bugs in your projects.</p>
+                                    <a href="labels.html">
+                                        Go to Labels
+                                        <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Contact Support -->
+                    <section class="help-contact-card">
+                        <div class="help-contact-icon">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+
+                        <div class="help-contact-content">
+                            <h4>Still need help?</h4>
+                            <p>
+                                If you cannot find the answer you're looking for,
+                                contact the BugTrack support team directly via email.
+                            </p>
+                            <span class="help-contact-note">
+                                Usually responds within 24 hours.
+                            </span>
+                        </div>
+                        <div class="help-contact-action">
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sulaynwe013@gmail.com&su=BugTrack%20Support%20Request"
+                                target="_blank" rel="noopener noreferrer" class="btn help-contact-btn">
+                                <i class="bi bi-envelope me-1"></i>
+                                Contact Support
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- About -->
+                    <section class="help-about">
+                        <div class="help-about-brand">
+                            <div class="help-about-logo">
+                                <i class="bi bi-bug-fill"></i>
+                            </div>
+                            <div>
+                                <strong>BugTrack</strong>
+                                <small>Software Bug Tracking System</small>
+                            </div>
+                        </div>
+
+                        <p>
+                            BugTrack helps development teams organize projects,
+                            collaborate with team members, and manage software bugs.
+                        </p>
+
+                        <span>Version 1.0.0</span>
+                    </section>
+
+                </div>
+
+                <footer class="footer">
+                    © 2026 BugTrack. All rights reserved.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS: Keep this order -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
