@@ -118,6 +118,7 @@ public class DashboardServiceImpl implements DashboardService {
                 response.setProjectName(member.getProject().getProjectName());
                 response.setProjectKey(member.getProject().getProjectKey());
                 response.setProjectDescription(member.getProject().getDescription());
+                response.setProjectStatus(member.getProject().getStatus());
 
                 response.setUserId(member.getUser().getId());
                 response.setUsername(member.getUser().getUsername());

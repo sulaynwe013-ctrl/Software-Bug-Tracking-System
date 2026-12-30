@@ -12,6 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.example.bug_tracking.dto.requestDto.BugCommentRequestDto;
 import com.example.bug_tracking.dto.responseDto.BugCommentResponseDto;
+import com.example.bug_tracking.enums.NotificationType;
 import com.example.bug_tracking.models.Bug;
 import com.example.bug_tracking.models.BugComment;
 import com.example.bug_tracking.models.User;
@@ -21,6 +22,7 @@ import com.example.bug_tracking.repository.ProfileRepository;
 import com.example.bug_tracking.repository.ProjectMemberRepository;
 import com.example.bug_tracking.repository.UserRepository;
 import com.example.bug_tracking.service.BugCommentService;
+import com.example.bug_tracking.service.NotificationService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -34,6 +36,7 @@ public class BugCommentServiceImpl implements BugCommentService {
         private final ProjectMemberRepository projectMemberRepository;
         private final UserRepository userRepository;
         private final ProfileRepository profileRepository;
+        private final NotificationService notificationService;
 
         // ========================================
         // 1. Get Authenticated User
@@ -113,6 +116,40 @@ public class BugCommentServiceImpl implements BugCommentService {
                 comment.setUser(currentUser);
 
                 BugComment savedComment = bugCommentRepository.save(comment);
+
+                // Notify bug reporter
+                if (!currentUser.getId().equals(bug.getReporter().getId())) {
+
+                        notificationService.createNotification(
+                                        bug.getReporter().getId(),
+                                        "New Bug Comment",
+                                        currentUser.getFullName()
+                                                        + " commented on "
+                                                        + bug.getProject().getProjectKey()
+                                                        + "-"
+                                                        + bug.getIssueNumber(),
+                                        NotificationType.BUG_COMMENTED,
+                                        bug.getId(),
+                                        "BUG");
+                }
+
+                // Notify assigned developer
+                if (bug.getAssignee() != null
+                                && !currentUser.getId().equals(bug.getAssignee().getId())
+                                && !bug.getAssignee().getId().equals(bug.getReporter().getId())) {
+
+                        notificationService.createNotification(
+                                        bug.getAssignee().getId(),
+                                        "New Bug Comment",
+                                        currentUser.getFullName()
+                                                        + " commented on "
+                                                        + bug.getProject().getProjectKey()
+                                                        + "-"
+                                                        + bug.getIssueNumber(),
+                                        NotificationType.BUG_COMMENTED,
+                                        bug.getId(),
+                                        "BUG");
+                }
 
                 return mapToResponse(savedComment);
         }

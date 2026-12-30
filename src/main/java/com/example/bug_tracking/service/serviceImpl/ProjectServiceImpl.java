@@ -144,10 +144,11 @@ public class ProjectServiceImpl implements ProjectService {
         return mapToResponse(updatedProject);
     }
 
-    // Complete Project
     @Override
     @Transactional
     public void completeProject(Long id) {
+
+        User currentUser = getAuthenticatedUser();
 
         Project existingProject = projectRepository
                 .findByIdAndStatus(id, ProjectStatus.ACTIVE)
@@ -155,12 +156,23 @@ public class ProjectServiceImpl implements ProjectService {
                         HttpStatus.NOT_FOUND,
                         "Active project not found with ID: " + id));
 
-        existingProject.setStatus(ProjectStatus.COMPLETED);
+        ProjectMember membership = projectMemberRepository
+                .findByProjectIdAndUserIdAndActiveTrue(id, currentUser.getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "You are not an active member of this project"));
 
+        if (membership.getProjectRole() != ProjectRole.PROJECT_MANAGER) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only Project Manager can complete this project");
+        }
+
+        existingProject.setStatus(ProjectStatus.COMPLETED);
         projectRepository.save(existingProject);
     }
 
-    // Convert Entity to Response DTO
+    // Change to Response
     private ProjectResponseDto mapToResponse(Project project) {
 
         ProjectResponseDto response = new ProjectResponseDto();

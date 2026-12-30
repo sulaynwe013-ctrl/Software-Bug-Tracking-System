@@ -12,6 +12,10 @@ import java.util.Optional;
 
 public interface BugRepository extends JpaRepository<Bug, Long> {
 
+        List<Bug> findAllByProjectId(Long projectId);
+
+        List<Bug> findAllByProjectIdAndStatus(Long projectId, BugStatus status);
+
         // Get all active bugs
         List<Bug> findAllByActiveTrue();
 
@@ -58,5 +62,4 @@ public interface BugRepository extends JpaRepository<Bug, Long> {
                         Long projectId,
                         BugStatus status);
 
-                        
 }
