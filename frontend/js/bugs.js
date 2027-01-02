@@ -109,12 +109,13 @@ document.addEventListener("DOMContentLoaded", () => {
             bug => Number(bug.reporterId) === userId
         );
 
-        // Recently Updated
+        // Recently Updated (Latest 5 Bugs Only)
         const recentlyUpdatedBugs = [...filteredBugs]
             .sort((a, b) => {
                 return new Date(b.updatedAt || b.createdAt || 0) -
                     new Date(a.updatedAt || a.createdAt || 0);
-            });
+            })
+            .slice(0, 5);
 
         renderBugList(
             assignedContainer,

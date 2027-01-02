@@ -1583,8 +1583,6 @@ async function loadProjectBugs() {
     }
 
 }
-
-
 // ========================================
 // 35. Render Project Bugs
 // ========================================
@@ -1642,8 +1640,6 @@ function renderProjectBugs(bugs) {
     };
 
     tableBody.innerHTML = bugs
-
-        .filter(bug => bug.active)
 
         .map(bug => {
 
@@ -1713,7 +1709,6 @@ function renderProjectBugs(bugs) {
         }).join("");
 
 }
-
 
 // ========================================
 // 36. Initialize Project Bugs

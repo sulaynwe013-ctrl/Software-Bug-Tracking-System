@@ -61,5 +61,4 @@ public interface BugRepository extends JpaRepository<Bug, Long> {
         long countByProject_IdAndStatusAndActiveTrue(
                         Long projectId,
                         BugStatus status);
-
 }

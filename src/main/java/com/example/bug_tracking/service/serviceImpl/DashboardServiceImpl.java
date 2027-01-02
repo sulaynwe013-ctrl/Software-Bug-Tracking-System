@@ -51,15 +51,15 @@ public class DashboardServiceImpl implements DashboardService {
                                 userId,
                                 BugStatus.OPEN);
 
-                long resolvedBugs = bugRepository.countByAssignee_IdAndStatusAndActiveTrue(
+                long closedBugs = bugRepository.countByAssignee_IdAndStatusAndActiveTrue(
                                 userId,
-                                BugStatus.RESOLVED);
+                                BugStatus.CLOSED);
 
                 return new DashboardSummaryResponseDto(
                                 totalProjects,
                                 totalBugs,
                                 openBugs,
-                                resolvedBugs);
+                                closedBugs);
         }
 
         private User getAuthenticatedUser() {
